@@ -14,7 +14,7 @@ class GenreController extends Controller
 {
     public function index(): View
     {
-        $genres = Genre::query()->withCount('games')->orderBy('name')->get();
+        $genres = Genre::query()->withCount('games')->orderBy('name')->paginate(10)->withQueryString();
 
         return view('admin.genres.index', compact('genres'));
     }

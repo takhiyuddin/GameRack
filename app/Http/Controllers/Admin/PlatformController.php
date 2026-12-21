@@ -14,7 +14,7 @@ class PlatformController extends Controller
 {
     public function index(): View
     {
-        $platforms = Platform::query()->withCount('games')->orderBy('name')->get();
+        $platforms = Platform::query()->withCount('games')->orderBy('name')->paginate(10)->withQueryString();
 
         return view('admin.platforms.index', compact('platforms'));
     }

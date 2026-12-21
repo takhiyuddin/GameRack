@@ -105,15 +105,6 @@
                 </tbody>
             </table>
         </div>
+        @include('partials.pagination', ['paginator' => $games, 'label' => 'game', 'embedded' => true])
     </section>
-
-    @if($games->hasPages())
-        <div class="mac-pagination">
-            <span>Menampilkan {{ $games->firstItem() }}–{{ $games->lastItem() }} dari {{ $games->total() }} game</span>
-            <div style="display:flex; gap:6px;">
-                @if(! $games->onFirstPage())<a href="{{ $games->previousPageUrl() }}" class="mac-btn mac-btn-sm">Sebelumnya</a>@endif
-                @if($games->hasMorePages())<a href="{{ $games->nextPageUrl() }}" class="mac-btn mac-btn-sm">Berikutnya</a>@endif
-            </div>
-        </div>
-    @endif
 @endsection

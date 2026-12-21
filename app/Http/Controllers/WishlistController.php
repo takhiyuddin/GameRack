@@ -39,7 +39,7 @@ class WishlistController extends Controller
             $query->where('priority', $priority);
         }
 
-        $wishlists = $query->get();
+        $wishlists = $query->paginate(8)->withQueryString();
 
         return view('wishlist.index', compact('wishlists', 'counts', 'status', 'priority'));
     }
