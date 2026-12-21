@@ -1,6 +1,6 @@
 /* ==========================================================================
    GameRack — Global Page Transitions & Scroll Reveal (AOS) Motion System
-   GPU-only (opacity & transform), natural easing, mobile-friendly
+   Frame-0 CSS initialization (zero FOUC/flicker), smooth GPU transitions
    ========================================================================== */
 
 :root {
@@ -8,57 +8,90 @@
     --gr-ease-in: cubic-bezier(0.4, 0, 1, 1);
 }
 
-/* 1. Page Enter / Leave Transition */
-.gr-page-transition {
+/* 0. Sleek Top Navigation Progress Bar */
+.gr-nav-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2.5px;
+    background: linear-gradient(90deg, #007AFF 0%, #38BDF8 60%, #007AFF 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
     opacity: 0;
-    transform: translateY(8px);
-    transition:
-        opacity 340ms var(--gr-ease-out),
-        transform 340ms var(--gr-ease-out);
-    will-change: opacity, transform;
+    z-index: 9999;
+    pointer-events: none;
+    transition: transform 360ms var(--gr-ease-out), opacity 160ms ease;
 }
 
-.gr-page-transition.is-entered {
+.gr-nav-progress.is-active {
     opacity: 1;
-    transform: translateY(0);
+    transform: scaleX(0.75);
+    transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1), opacity 120ms ease;
+}
+
+/* 1. Page Enter / Leave Transition
+   Runs from Frame 0 via pure CSS animation (no JS-added class flash). */
+html.aos-ready .gr-page-transition {
+    animation: grPageEnter 320ms var(--gr-ease-out) backwards;
 }
 
 .gr-page-transition.is-leaving {
+    animation: none;
     opacity: 0;
     transform: translateY(-6px);
     transition:
-        opacity 180ms var(--gr-ease-in),
-        transform 180ms var(--gr-ease-in);
+        opacity 160ms var(--gr-ease-in),
+        transform 160ms var(--gr-ease-in);
     pointer-events: none;
 }
 
-/* 2. Scroll Reveal (data-aos) */
-html.aos-ready [data-aos] {
+@keyframes grPageEnter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 2. Scroll Reveal (data-aos)
+   html.aos-ready is applied synchronously in <head> before first paint,
+   so elements start hidden on Frame 0 and glide smoothly to 1 (zero flicker). */
+html.aos-ready [data-aos]:not(.aos-animate):not(.aos-done) {
     opacity: 0;
-    transition-property: opacity, transform;
-    transition-duration: var(--aos-duration, 450ms);
-    transition-timing-function: var(--gr-ease-out);
-    transition-delay: var(--aos-delay, 0ms);
-    will-change: opacity, transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 }
 
-html.aos-ready [data-aos="fade-up"] {
-    transform: translateY(14px);
+html.aos-ready [data-aos="fade-up"]:not(.aos-animate):not(.aos-done) {
+    transform: translate3d(0, 14px, 0);
 }
 
-html.aos-ready [data-aos="fade-down"] {
-    transform: translateY(-12px);
+html.aos-ready [data-aos="fade-down"]:not(.aos-animate):not(.aos-done) {
+    transform: translate3d(0, -12px, 0);
 }
 
-html.aos-ready [data-aos="fade-in"] {
+html.aos-ready [data-aos="fade-in"]:not(.aos-animate):not(.aos-done) {
     transform: none;
 }
 
-html.aos-ready [data-aos="zoom-in"] {
+html.aos-ready [data-aos="zoom-in"]:not(.aos-animate):not(.aos-done) {
     transform: scale(0.975);
 }
 
-html.aos-ready [data-aos].aos-animate {
+html.aos-ready [data-aos].aos-animate:not(.aos-done) {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-property: opacity, transform;
+    transition-duration: var(--aos-duration, 420ms);
+    transition-timing-function: var(--gr-ease-out);
+    transition-delay: var(--aos-delay, 0ms);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+html.aos-ready [data-aos].aos-done {
     opacity: 1;
     transform: none;
 }
@@ -77,11 +110,12 @@ html.aos-ready [data-aos].aos-animate {
     transform: scale(0.975);
 }
 
-.mac-game-card {
+.mac-game-card,
+.mac-game-card.aos-done {
     transition:
-        transform 220ms var(--gr-ease-out),
-        box-shadow 220ms var(--gr-ease-out),
-        border-color 220ms var(--gr-ease-out);
+        transform 200ms var(--gr-ease-out),
+        box-shadow 200ms var(--gr-ease-out),
+        border-color 200ms var(--gr-ease-out);
 }
 
 .mac-game-card:hover {
@@ -89,46 +123,45 @@ html.aos-ready [data-aos].aos-animate {
 }
 
 .mac-alert {
-    animation: grAlertIn 280ms var(--gr-ease-out) both;
+    animation: grAlertIn 280ms var(--gr-ease-out) backwards;
 }
 
 @keyframes grAlertIn {
     from {
         opacity: 0;
-        transform: translateY(-6px);
+        transform: translate3d(0, -6px, 0);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
 /* 4. Sidebar Transitions, Accordion, Mobile Drawer & Micro-Interactions */
 .hui-sidebar {
     transition:
-        width 320ms var(--gr-ease-out),
-        padding 320ms var(--gr-ease-out),
-        opacity 260ms var(--gr-ease-out),
-        transform 320ms var(--gr-ease-out),
-        border-color 240ms ease;
-    will-change: transform, opacity;
+        width 280ms var(--gr-ease-out),
+        padding 280ms var(--gr-ease-out),
+        opacity 220ms var(--gr-ease-out),
+        transform 280ms var(--gr-ease-out),
+        border-color 220ms ease;
 }
 
 .hui-sidebar-backdrop {
-    transition: opacity 280ms var(--gr-ease-out);
+    transition: opacity 240ms var(--gr-ease-out);
 }
 
 .hui-sublist {
     max-height: 360px;
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
     overflow: hidden;
     transition:
-        max-height 300ms var(--gr-ease-out),
-        opacity 240ms var(--gr-ease-out),
-        transform 260ms var(--gr-ease-out),
-        margin 260ms var(--gr-ease-out),
-        padding 260ms var(--gr-ease-out);
+        max-height 260ms var(--gr-ease-out),
+        opacity 220ms var(--gr-ease-out),
+        transform 220ms var(--gr-ease-out),
+        margin 220ms var(--gr-ease-out),
+        padding 220ms var(--gr-ease-out);
 }
 
 .hui-brand,
@@ -150,7 +183,7 @@ html.aos-ready [data-aos].aos-animate {
 }
 
 .hui-brand img {
-    transition: transform 220ms var(--gr-ease-out);
+    transition: transform 200ms var(--gr-ease-out);
 }
 
 .hui-brand:hover img {
@@ -158,84 +191,82 @@ html.aos-ready [data-aos].aos-animate {
 }
 
 .hui-popover.open {
-    animation: grPopIn 200ms var(--gr-ease-out) both;
+    animation: grPopIn 180ms var(--gr-ease-out) backwards;
     transform-origin: top left;
 }
 
 .hui-info-card.open {
-    animation: grPopIn 220ms var(--gr-ease-out) both;
+    animation: grPopIn 200ms var(--gr-ease-out) backwards;
     transform-origin: bottom center;
 }
 
 @keyframes grPopIn {
     from {
         opacity: 0;
-        transform: translateY(4px) scale(0.97);
+        transform: translate3d(0, 4px, 0) scale(0.97);
     }
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translate3d(0, 0, 0) scale(1);
     }
 }
 
-/* Subtle staggered sidebar entrance */
-.hui-sidebar .hui-brand,
-.hui-sidebar .hui-nav > *,
-.hui-sidebar .hui-sidebar-footer {
-    animation: grSidebarItemIn 340ms var(--gr-ease-out) both;
+/* Smooth Frame-0 sidebar & topbar entrance (zero JS-triggered flicker) */
+html.aos-ready .hui-sidebar .hui-brand,
+html.aos-ready .hui-sidebar .hui-nav > *,
+html.aos-ready .hui-sidebar .hui-sidebar-footer {
+    animation: grSidebarItemIn 300ms var(--gr-ease-out) backwards;
 }
 
-.hui-sidebar .hui-brand { animation-delay: 20ms; }
-.hui-sidebar .hui-nav > *:nth-child(1) { animation-delay: 50ms; }
-.hui-sidebar .hui-nav > *:nth-child(2) { animation-delay: 80ms; }
-.hui-sidebar .hui-nav > *:nth-child(3) { animation-delay: 110ms; }
-.hui-sidebar .hui-nav > *:nth-child(4) { animation-delay: 140ms; }
-.hui-sidebar .hui-nav > *:nth-child(5) { animation-delay: 170ms; }
-.hui-sidebar .hui-nav > *:nth-child(6) { animation-delay: 200ms; }
-.hui-sidebar .hui-sidebar-footer { animation-delay: 210ms; }
+html.aos-ready .hui-sidebar .hui-brand { animation-delay: 10ms; }
+html.aos-ready .hui-sidebar .hui-nav > *:nth-child(1) { animation-delay: 30ms; }
+html.aos-ready .hui-sidebar .hui-nav > *:nth-child(2) { animation-delay: 55ms; }
+html.aos-ready .hui-sidebar .hui-nav > *:nth-child(3) { animation-delay: 80ms; }
+html.aos-ready .hui-sidebar .hui-nav > *:nth-child(4) { animation-delay: 105ms; }
+html.aos-ready .hui-sidebar .hui-nav > *:nth-child(5) { animation-delay: 130ms; }
+html.aos-ready .hui-sidebar .hui-nav > *:nth-child(6) { animation-delay: 155ms; }
+html.aos-ready .hui-sidebar .hui-sidebar-footer { animation-delay: 165ms; }
 
 @keyframes grSidebarItemIn {
     from {
         opacity: 0;
-        transform: translateX(-8px);
+        transform: translate3d(-6px, 0, 0);
     }
     to {
         opacity: 1;
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
-/* 5. Topbar, Search Pill & RAWG API Action Animations */
-.hui-topbar-left {
-    animation: grTopbarIn 320ms var(--gr-ease-out) 30ms both;
+html.aos-ready .hui-topbar-left {
+    animation: grTopbarIn 280ms var(--gr-ease-out) 15ms backwards;
 }
 
-.mac-toolbar-actions > * {
-    animation: grTopbarIn 340ms var(--gr-ease-out) both;
+html.aos-ready .mac-toolbar-actions > * {
+    animation: grTopbarIn 300ms var(--gr-ease-out) backwards;
 }
 
-.mac-toolbar-actions > *:nth-child(1) { animation-delay: 55ms; }
-.mac-toolbar-actions > *:nth-child(2) { animation-delay: 95ms; }
-.mac-toolbar-actions > *:nth-child(3) { animation-delay: 130ms; }
+html.aos-ready .mac-toolbar-actions > *:nth-child(1) { animation-delay: 35ms; }
+html.aos-ready .mac-toolbar-actions > *:nth-child(2) { animation-delay: 65ms; }
+html.aos-ready .mac-toolbar-actions > *:nth-child(3) { animation-delay: 95ms; }
 
 @keyframes grTopbarIn {
     from {
         opacity: 0;
-        transform: translateY(-6px);
+        transform: translate3d(0, -5px, 0);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
+/* 5. Topbar Search Pill & RAWG API Action Micro-Interactions */
 .mac-search-pill {
     transition:
-        background-color 200ms var(--gr-ease-out),
-        border-color 200ms var(--gr-ease-out),
-        box-shadow 220ms var(--gr-ease-out),
-        min-width 280ms var(--gr-ease-out),
-        transform 180ms var(--gr-ease-out);
+        background-color 180ms var(--gr-ease-out),
+        border-color 180ms var(--gr-ease-out),
+        box-shadow 200ms var(--gr-ease-out);
 }
 
 .mac-search-pill:hover {
@@ -248,11 +279,10 @@ html.aos-ready [data-aos].aos-animate {
     background: #FFFFFF;
     border-color: var(--mac-blue);
     box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14), 0 3px 10px rgba(0, 122, 255, 0.08);
-    min-width: 280px;
 }
 
 .mac-search-pill .hgi {
-    transition: color 180ms var(--gr-ease-out), transform 200ms var(--gr-ease-out);
+    transition: color 180ms var(--gr-ease-out), transform 180ms var(--gr-ease-out);
 }
 
 .mac-search-pill:focus-within .hgi {
@@ -262,11 +292,11 @@ html.aos-ready [data-aos].aos-animate {
 
 .mac-search-icon-btn {
     transition:
-        background-color 180ms var(--gr-ease-out),
-        border-color 180ms var(--gr-ease-out),
-        color 180ms var(--gr-ease-out),
-        transform 150ms var(--gr-ease-out),
-        box-shadow 180ms var(--gr-ease-out);
+        background-color 160ms var(--gr-ease-out),
+        border-color 160ms var(--gr-ease-out),
+        color 160ms var(--gr-ease-out),
+        transform 140ms var(--gr-ease-out),
+        box-shadow 160ms var(--gr-ease-out);
 }
 
 .mac-search-icon-btn:active {
@@ -280,27 +310,27 @@ html.aos-ready [data-aos].aos-animate {
 }
 
 .hui-topbar.mobile-search-open .mac-search-pill {
-    animation: grSearchDropIn 240ms var(--gr-ease-out) both;
+    animation: grSearchDropIn 220ms var(--gr-ease-out) backwards;
 }
 
 @keyframes grSearchDropIn {
     from {
         opacity: 0;
-        transform: translateY(-6px) scale(0.985);
+        transform: translate3d(0, -6px, 0) scale(0.985);
     }
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translate3d(0, 0, 0) scale(1);
     }
 }
 
 .mac-rawg-desktop-btn,
 .mac-rawg-mobile-btn {
     transition:
-        background-color 180ms var(--gr-ease-out),
-        color 180ms var(--gr-ease-out),
-        transform 180ms var(--gr-ease-out),
-        box-shadow 200ms var(--gr-ease-out);
+        background-color 170ms var(--gr-ease-out),
+        color 170ms var(--gr-ease-out),
+        transform 170ms var(--gr-ease-out),
+        box-shadow 190ms var(--gr-ease-out);
 }
 
 .mac-rawg-desktop-btn:hover,
@@ -311,7 +341,7 @@ html.aos-ready [data-aos].aos-animate {
 
 .mac-rawg-desktop-btn .hgi,
 .mac-rawg-mobile-btn .hgi {
-    transition: transform 280ms var(--gr-ease-out);
+    transition: transform 250ms var(--gr-ease-out);
 }
 
 .mac-rawg-desktop-btn:hover .hgi,
@@ -319,38 +349,36 @@ html.aos-ready [data-aos].aos-animate {
     transform: rotate(18deg) scale(1.06);
 }
 
-/* Mobile tuning: slightly shorter travel distance for snappier feel */
+/* Mobile tuning */
 @media (max-width: 680px) {
-    html.aos-ready [data-aos="fade-up"] {
-        transform: translateY(10px);
+    html.aos-ready [data-aos="fade-up"]:not(.aos-animate):not(.aos-done) {
+        transform: translate3d(0, 10px, 0);
     }
     .mac-game-card:hover,
     .mac-rawg-desktop-btn:hover,
     .mac-rawg-mobile-btn:hover {
         transform: none;
     }
-    .mac-search-pill:focus-within {
-        min-width: 0;
-    }
 }
 
 /* Accessibility: respect reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
-    .gr-page-transition,
-    .gr-page-transition.is-entered,
+    .gr-nav-progress,
+    html.aos-ready .gr-page-transition,
     .gr-page-transition.is-leaving,
     html.aos-ready [data-aos],
     html.aos-ready [data-aos].aos-animate,
+    html.aos-ready [data-aos].aos-done,
     .hui-sidebar,
     .hui-sidebar-backdrop,
     .hui-sublist,
     .hui-popover.open,
     .hui-info-card.open,
-    .hui-sidebar .hui-brand,
-    .hui-sidebar .hui-nav > *,
-    .hui-sidebar .hui-sidebar-footer,
-    .hui-topbar-left,
-    .mac-toolbar-actions > *,
+    html.aos-ready .hui-sidebar .hui-brand,
+    html.aos-ready .hui-sidebar .hui-nav > *,
+    html.aos-ready .hui-sidebar .hui-sidebar-footer,
+    html.aos-ready .hui-topbar-left,
+    html.aos-ready .mac-toolbar-actions > *,
     .hui-topbar.mobile-search-open .mac-search-pill {
         opacity: 1 !important;
         transform: none !important;

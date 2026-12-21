@@ -9,7 +9,7 @@
   <circle cx="680" cy="95" r="140" fill="#FFFFFF" fill-opacity="0.08"/>
   <circle cx="140" cy="390" r="180" fill="#FFFFFF" fill-opacity="0.06"/>
   <rect x="44" y="40" width="86" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.22"/>
-  <text x="87" y="64" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">GV</text>
-  <text x="44" y="346" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" letter-spacing="-0.8">GameVault Catalog</text>
+  <text x="87" y="64" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">GR</text>
+  <text x="44" y="346" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" letter-spacing="-0.8">GameRack Catalog</text>
   <text x="44" y="384" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#FFFFFF" fill-opacity="0.86">Katalog Game &amp; Wishlist</text>
 </svg>

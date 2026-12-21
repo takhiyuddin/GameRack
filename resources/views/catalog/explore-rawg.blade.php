@@ -10,7 +10,7 @@
     </button>
     <form action="{{ route('catalog.rawg') }}" method="GET" class="mac-search-pill">
         <i class="hgi hgi-stroke hgi-search-01" aria-hidden="true"></i>
-        <input type="text" name="q" value="{{ $search }}" placeholder="Cari game di RAWG API (mis. Zelda, GTA)...">
+        <input type="text" name="q" value="{{ $search }}" placeholder="Cari game di RAWG...">
         @if($genre)<input type="hidden" name="genre" value="{{ $genre }}">@endif
         <input type="hidden" name="ordering" value="{{ $ordering }}">
     </form>
