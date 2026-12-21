@@ -14,7 +14,7 @@ class SettingController extends Controller
     public function index(RawgApiService $rawg): View
     {
         $settings = [
-            'site_name' => Setting::getValue('site_name', 'GameVault'),
+            'site_name' => Setting::getValue('site_name', 'GameRack'),
             'site_tagline' => Setting::getValue('site_tagline', 'Katalog Game & Wishlist Terintegrasi RAWG API'),
             'rawg_api_key' => Setting::getValue('rawg_api_key', (string) config('services.rawg.key', '')),
             'items_per_page' => Setting::getValue('items_per_page', '12'),

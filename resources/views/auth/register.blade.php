@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Akun — GameVault</title>
+    <title>Daftar Akun — GameRack</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
     <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
     <link rel="stylesheet" href="{{ asset('css/macos27.css') }}">
 </head>
@@ -23,10 +24,8 @@
         </div>
 
         <div style="text-align:center; margin-bottom:18px;">
-            <div class="mac-brand-icon" style="margin:0 auto 10px auto; width:44px; height:44px;">
-                <i class="hgi hgi-stroke hgi-game-controller-03" style="font-size:22px;" aria-hidden="true"></i>
-            </div>
-            <h1 style="font-size:20px; margin:0 0 4px 0; letter-spacing:-0.02em;">Buat Akun GameVault</h1>
+            <img src="{{ asset('images/logo.jpg') }}" alt="Logo GameRack" style="width:52px; height:52px; border-radius:14px; object-fit:cover; margin:0 auto 10px auto; border:1px solid var(--mac-border);">
+            <h1 style="font-size:20px; margin:0 0 4px 0; letter-spacing:-0.02em;">Buat Akun GameRack</h1>
             <p style="margin:0; color:var(--mac-text-tertiary); font-size:13px;">Simpan daftar game favorit dan ulasan Anda</p>
         </div>
 

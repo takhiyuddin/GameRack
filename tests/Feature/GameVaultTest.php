@@ -18,12 +18,13 @@ class GameVaultTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        config(['services.rawg.key' => '']);
         $this->seed(DatabaseSeeder::class);
     }
 
     public function test_public_pages_render_successfully(): void
     {
-        $this->get('/')->assertOk()->assertSee('GameVault')->assertSee('Elden Ring');
+        $this->get('/')->assertOk()->assertSee('GameRack')->assertSee('Elden Ring');
         $this->get('/games/elden-ring')->assertOk()->assertSee('FromSoftware');
         $this->get('/explore-rawg')->assertOk()->assertSee('Eksplorasi RAWG');
         $this->get('/login')->assertOk();

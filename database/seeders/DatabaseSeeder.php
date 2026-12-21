@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
         $admin = User::query()->updateOrCreate(
             ['email' => 'admin@gamevault.test'],
             [
-                'name' => 'Administrator GameVault',
+                'name' => 'Administrator GameRack',
                 'password' => Hash::make('admin12345'),
                 'role' => 'admin',
                 'avatar_color' => '#007AFF',
@@ -332,7 +332,7 @@ class DatabaseSeeder extends Seeder
             ['rating' => 5, 'comment' => 'Sangat santai namun adiktif, berjalan mulus di macOS dan musik latarnya luar biasa.', 'is_approved' => true],
         );
 
-        Setting::setValue('site_name', 'GameVault');
+        Setting::setValue('site_name', 'GameRack');
         Setting::setValue('site_tagline', 'Katalog Game & Wishlist Terintegrasi RAWG API');
         Setting::setValue('items_per_page', '12');
 

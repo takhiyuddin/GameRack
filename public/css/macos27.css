@@ -123,17 +123,14 @@ a {
     text-decoration: none;
 }
 
-.hui-brand-mark {
-    width: 28px;
-    height: 28px;
+.hui-brand-logo {
+    width: 30px;
+    height: 30px;
     border-radius: 8px;
-    background: #006FEE;
-    color: #FFFFFF;
-    display: grid;
-    place-items: center;
-    font-weight: 700;
-    font-size: 14px;
+    object-fit: cover;
+    display: block;
     flex-shrink: 0;
+    border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .hui-brand-title {

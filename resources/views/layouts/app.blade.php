@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'GameVault') — Katalog Game & Wishlist</title>
+    <title>@yield('title', \App\Models\Setting::getValue('site_name', 'GameRack')) — Katalog Game & Wishlist</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
     <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
     <link rel="stylesheet" href="{{ asset('css/macos27.css') }}">
 </head>
 <body>
 @php
+    $siteName = \App\Models\Setting::getValue('site_name', 'GameRack');
     $isAdmin = auth()->check() && auth()->user()->isAdmin();
     $wishlistCount = auth()->check() ? auth()->user()->wishlists()->count() : 0;
 
@@ -44,10 +46,8 @@
     {{-- HeroUI Pro Sidebar --}}
     <aside class="hui-sidebar" id="hui-sidebar" aria-label="Navigasi Utama">
         <a href="{{ route('catalog.index') }}" class="hui-brand">
-            <div class="hui-brand-mark">
-                <i class="hgi hgi-stroke hgi-game-controller-03" style="font-size:16px;" aria-hidden="true"></i>
-            </div>
-            <span class="hui-brand-title">GameVault</span>
+            <img src="{{ asset('images/logo.jpg') }}" alt="Logo {{ $siteName }}" class="hui-brand-logo">
+            <span class="hui-brand-title">{{ $siteName }}</span>
         </a>
 
         <nav class="hui-nav">
@@ -197,7 +197,7 @@
                         {{ $isAdmin ? 'Administrator' : 'Anggota' }}
                     </span>
                 @else
-                    <div style="font-weight:600; color:#18181B; margin-bottom:2px;">GameVault</div>
+                    <div style="font-weight:600; color:#18181B; margin-bottom:2px;">{{ $siteName }}</div>
                     <div>Katalog Game &amp; Wishlist berbasis Laravel + RAWG API.</div>
                 @endauth
             </div>
