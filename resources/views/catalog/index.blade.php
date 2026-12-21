@@ -120,20 +120,23 @@
             @endif
         </form>
 
-        <div class="mac-segmented" role="tablist">
+        <div class="mac-segmented mac-segmented-icons" role="tablist" aria-label="Urutkan katalog game">
             @php
                 $sorts = [
-                    'featured' => 'Unggulan',
-                    'metacritic' => 'Metacritic',
-                    'rating' => 'Rating',
-                    'latest' => 'Terbaru',
-                    'popular' => 'Populer',
+                    'featured' => ['label' => 'Unggulan', 'icon' => 'hgi-award-01'],
+                    'metacritic' => ['label' => 'Metacritic', 'icon' => 'hgi-analytics-01'],
+                    'rating' => ['label' => 'Rating', 'icon' => 'hgi-star'],
+                    'latest' => ['label' => 'Terbaru', 'icon' => 'hgi-calendar-03'],
+                    'popular' => ['label' => 'Populer', 'icon' => 'hgi-bookmark-02'],
                 ];
             @endphp
-            @foreach($sorts as $key => $label)
+            @foreach($sorts as $key => $item)
                 <a href="{{ route('catalog.index', array_filter(['q' => $search, 'genre' => $genreSlug, 'platform' => $platformSlug, 'sort' => $key])) }}"
-                   class="mac-segment {{ $sort === $key ? 'active' : '' }}">
-                    {{ $label }}
+                   class="mac-segment mac-segment-icon {{ $sort === $key ? 'active' : '' }}"
+                   title="{{ $item['label'] }}"
+                   aria-label="{{ $item['label'] }}"
+                   aria-current="{{ $sort === $key ? 'true' : 'false' }}">
+                    <i class="hgi hgi-stroke {{ $item['icon'] }}" aria-hidden="true"></i>
                 </a>
             @endforeach
         </div>

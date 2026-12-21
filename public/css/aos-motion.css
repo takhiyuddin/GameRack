@@ -103,6 +103,108 @@ html.aos-ready [data-aos].aos-animate {
     }
 }
 
+/* 4. Sidebar Transitions, Accordion, Mobile Drawer & Micro-Interactions */
+.hui-sidebar {
+    transition:
+        width 320ms var(--gr-ease-out),
+        padding 320ms var(--gr-ease-out),
+        opacity 260ms var(--gr-ease-out),
+        transform 320ms var(--gr-ease-out),
+        border-color 240ms ease;
+    will-change: transform, opacity;
+}
+
+.hui-sidebar-backdrop {
+    transition: opacity 280ms var(--gr-ease-out);
+}
+
+.hui-sublist {
+    max-height: 360px;
+    opacity: 1;
+    transform: translateY(0);
+    overflow: hidden;
+    transition:
+        max-height 300ms var(--gr-ease-out),
+        opacity 240ms var(--gr-ease-out),
+        transform 260ms var(--gr-ease-out),
+        margin 260ms var(--gr-ease-out),
+        padding 260ms var(--gr-ease-out);
+}
+
+.hui-brand,
+.hui-nav-item,
+.hui-subitem-row,
+.hui-sidebar-toggle,
+.hui-popover-item {
+    transition:
+        background-color 160ms var(--gr-ease-out),
+        color 160ms var(--gr-ease-out),
+        transform 150ms var(--gr-ease-out),
+        opacity 180ms var(--gr-ease-out);
+}
+
+.hui-nav-item:active,
+.hui-subitem-row:active,
+.hui-sidebar-toggle:active {
+    transform: scale(0.985);
+}
+
+.hui-brand img {
+    transition: transform 220ms var(--gr-ease-out);
+}
+
+.hui-brand:hover img {
+    transform: scale(1.04);
+}
+
+.hui-popover.open {
+    animation: grPopIn 200ms var(--gr-ease-out) both;
+    transform-origin: top left;
+}
+
+.hui-info-card.open {
+    animation: grPopIn 220ms var(--gr-ease-out) both;
+    transform-origin: bottom center;
+}
+
+@keyframes grPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Subtle staggered sidebar entrance */
+.hui-sidebar .hui-brand,
+.hui-sidebar .hui-nav > *,
+.hui-sidebar .hui-sidebar-footer {
+    animation: grSidebarItemIn 340ms var(--gr-ease-out) both;
+}
+
+.hui-sidebar .hui-brand { animation-delay: 20ms; }
+.hui-sidebar .hui-nav > *:nth-child(1) { animation-delay: 50ms; }
+.hui-sidebar .hui-nav > *:nth-child(2) { animation-delay: 80ms; }
+.hui-sidebar .hui-nav > *:nth-child(3) { animation-delay: 110ms; }
+.hui-sidebar .hui-nav > *:nth-child(4) { animation-delay: 140ms; }
+.hui-sidebar .hui-nav > *:nth-child(5) { animation-delay: 170ms; }
+.hui-sidebar .hui-nav > *:nth-child(6) { animation-delay: 200ms; }
+.hui-sidebar .hui-sidebar-footer { animation-delay: 210ms; }
+
+@keyframes grSidebarItemIn {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
 /* Mobile tuning: slightly shorter travel distance for snappier feel */
 @media (max-width: 680px) {
     html.aos-ready [data-aos="fade-up"] {
@@ -119,7 +221,15 @@ html.aos-ready [data-aos].aos-animate {
     .gr-page-transition.is-entered,
     .gr-page-transition.is-leaving,
     html.aos-ready [data-aos],
-    html.aos-ready [data-aos].aos-animate {
+    html.aos-ready [data-aos].aos-animate,
+    .hui-sidebar,
+    .hui-sidebar-backdrop,
+    .hui-sublist,
+    .hui-popover.open,
+    .hui-info-card.open,
+    .hui-sidebar .hui-brand,
+    .hui-sidebar .hui-nav > *,
+    .hui-sidebar .hui-sidebar-footer {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;

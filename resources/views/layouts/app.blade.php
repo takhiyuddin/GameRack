@@ -312,6 +312,64 @@
 
             @yield('content')
         </div>
+
+        <footer class="hui-footer" data-aos="fade-in" data-aos-duration="420">
+            <div class="hui-footer-inner">
+                <div class="hui-footer-top">
+                    <div class="hui-footer-brand">
+                        <a href="{{ route('catalog.index') }}" class="hui-footer-logo-link">
+                            <img src="{{ asset('images/logo.jpg') }}" alt="Logo {{ $siteName }}" class="hui-footer-logo">
+                            <span class="hui-footer-name">{{ $siteName }}</span>
+                        </a>
+                        <p class="hui-footer-desc">
+                            Katalog game terkurasi dan manajemen wishlist pribadi dengan sinkronisasi data langsung dari RAWG Video Games Database.
+                        </p>
+                    </div>
+
+                    <div class="hui-footer-cols">
+                        <div class="hui-footer-col">
+                            <h3 class="hui-footer-heading">Navigasi</h3>
+                            <ul class="hui-footer-links">
+                                <li><a href="{{ route('catalog.index') }}">Katalog Game</a></li>
+                                <li><a href="{{ route('catalog.rawg') }}">Eksplorasi RAWG API</a></li>
+                                @auth
+                                    <li><a href="{{ route('wishlist.index') }}">Wishlist Saya</a></li>
+                                @else
+                                    <li><a href="{{ route('login') }}">Masuk</a></li>
+                                    <li><a href="{{ route('register') }}">Daftar Akun</a></li>
+                                @endauth
+                            </ul>
+                        </div>
+
+                        <div class="hui-footer-col">
+                            <h3 class="hui-footer-heading">Kategori Populer</h3>
+                            <ul class="hui-footer-links">
+                                <li><a href="{{ route('catalog.index', ['sort' => 'featured']) }}">Unggulan</a></li>
+                                <li><a href="{{ route('catalog.index', ['sort' => 'metacritic']) }}">Skor Metacritic</a></li>
+                                <li><a href="{{ route('catalog.index', ['sort' => 'rating']) }}">Rating Tertinggi</a></li>
+                                <li><a href="{{ route('catalog.index', ['sort' => 'latest']) }}">Rilis Terbaru</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="hui-footer-col">
+                            <h3 class="hui-footer-heading">Tentang</h3>
+                            <ul class="hui-footer-links hui-footer-meta">
+                                <li>Final Project Pemrograman Web Lanjut</li>
+                                <li>Laravel 13 &amp; MySQL</li>
+                                @if($isAdmin)
+                                    <li><a href="{{ route('admin.dashboard') }}">Panel Administrator</a></li>
+                                @endif
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hui-footer-bottom">
+                    <span>&copy; {{ date('Y') }} {{ $siteName }}. Hak cipta dilindungi.</span>
+                    <span class="hui-footer-attribution">Data game didukung oleh RAWG Video Games Database API</span>
+                </div>
+            </div>
+        </footer>
     </main>
 </div>
 
