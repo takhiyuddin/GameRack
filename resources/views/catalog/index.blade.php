@@ -4,7 +4,17 @@
 @section('page_title', 'Katalog Game')
 @section('page_subtitle', 'Koleksi terkurasi lokal dan sinkronisasi RAWG Video Games Database')
 
+@section('topbar_left_extra')
+    <a href="{{ route('catalog.rawg') }}" class="mac-btn mac-btn-soft mac-rawg-mobile-btn">
+        <i class="hgi hgi-stroke hgi-globe-02" aria-hidden="true"></i>
+        <span>RAWG API</span>
+    </a>
+@endsection
+
 @section('toolbar_actions')
+    <button type="button" class="mac-search-icon-btn" id="mobile-search-toggle" aria-label="Cari game" aria-expanded="{{ $search ? 'true' : 'false' }}">
+        <i class="hgi hgi-stroke hgi-search-01" aria-hidden="true"></i>
+    </button>
     <form action="{{ route('catalog.index') }}" method="GET" class="mac-search-pill">
         <i class="hgi hgi-stroke hgi-search-01" aria-hidden="true"></i>
         <input type="text" name="q" value="{{ $search }}" placeholder="Cari judul, developer, publisher...">
@@ -12,7 +22,7 @@
         @if($platformSlug)<input type="hidden" name="platform" value="{{ $platformSlug }}">@endif
         @if($sort)<input type="hidden" name="sort" value="{{ $sort }}">@endif
     </form>
-    <a href="{{ route('catalog.rawg') }}" class="mac-btn mac-btn-soft">
+    <a href="{{ route('catalog.rawg') }}" class="mac-btn mac-btn-soft mac-rawg-desktop-btn">
         <i class="hgi hgi-stroke hgi-globe-02" aria-hidden="true"></i>
         <span>Cari di RAWG API</span>
     </a>
@@ -46,7 +56,7 @@
                         <span class="mac-badge">{{ $p->name }}</span>
                     @endforeach
                 </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <div class="mac-hero-actions">
                     <a href="{{ route('catalog.show', $featuredGame->slug) }}" class="mac-btn mac-btn-primary">
                         <i class="hgi hgi-stroke hgi-view" aria-hidden="true"></i>
                         <span>Lihat Detail Game</span>
@@ -83,9 +93,9 @@
 
     {{-- Filter & Segmented Sort Bar --}}
     <section class="mac-filter-bar">
-        <form action="{{ route('catalog.index') }}" method="GET" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <form action="{{ route('catalog.index') }}" method="GET" class="mac-filter-form">
             @if($search)<input type="hidden" name="q" value="{{ $search }}">@endif
-            <select name="genre" class="mac-select" style="width:auto; min-width:150px;" onchange="this.form.submit()">
+            <select name="genre" class="mac-select mac-filter-select" onchange="this.form.submit()">
                 <option value="">Semua Genre</option>
                 @foreach($genres as $g)
                     <option value="{{ $g->slug }}" {{ $genreSlug === $g->slug ? 'selected' : '' }}>
@@ -93,7 +103,7 @@
                     </option>
                 @endforeach
             </select>
-            <select name="platform" class="mac-select" style="width:auto; min-width:165px;" onchange="this.form.submit()">
+            <select name="platform" class="mac-select mac-filter-select" onchange="this.form.submit()">
                 <option value="">Semua Platform</option>
                 @foreach($platforms as $p)
                     <option value="{{ $p->slug }}" {{ $platformSlug === $p->slug ? 'selected' : '' }}>

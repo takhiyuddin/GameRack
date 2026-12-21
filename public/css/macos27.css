@@ -657,7 +657,15 @@ a {
     background: var(--mac-fill-secondary);
     border: 1px solid var(--mac-separator);
     gap: 2px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.mac-segmented::-webkit-scrollbar {
+    display: none;
 }
 
 .mac-segment {
@@ -667,6 +675,7 @@ a {
     font-weight: 500;
     color: var(--mac-text-secondary);
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .mac-segment.active {
@@ -1103,6 +1112,30 @@ img {
     border-radius: var(--radius-card);
 }
 
+.mac-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mac-filter-select {
+    width: auto;
+    min-width: 150px;
+}
+
+.mac-rawg-mobile-btn,
+.mac-search-icon-btn {
+    display: none;
+}
+
+.mac-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
 .mac-pagination {
     display: flex;
     align-items: center;
@@ -1246,10 +1279,11 @@ img {
         display: block;
     }
     .hui-topbar {
-        padding: 10px 16px;
+        padding: 10px 14px;
+        gap: 8px;
     }
     .hui-content {
-        padding: 16px;
+        padding: 14px 14px 28px;
     }
     .mac-hero,
     .mac-two-col {
@@ -1258,5 +1292,120 @@ img {
     .mac-form-row {
         grid-template-columns: 1fr;
         gap: 6px;
+    }
+}
+
+@media (max-width: 680px) {
+    .hui-topbar-left {
+        flex: 1 1 auto;
+        gap: 8px;
+    }
+    .mac-toolbar-actions {
+        width: 100%;
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+    .hui-topbar:has(.mac-search-icon-btn) .mac-toolbar-actions {
+        display: contents;
+    }
+    .mac-rawg-desktop-btn {
+        display: none;
+    }
+    .mac-rawg-mobile-btn {
+        display: inline-flex;
+        height: 30px;
+        padding: 0 10px;
+        font-size: 12px;
+        gap: 5px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .mac-rawg-mobile-btn .hgi {
+        font-size: 13.5px;
+    }
+    .mac-search-icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--mac-border);
+        background: var(--mac-fill-secondary);
+        color: var(--mac-text-secondary);
+        cursor: pointer;
+        padding: 0;
+        flex-shrink: 0;
+        order: 2;
+    }
+    .mac-search-icon-btn:hover {
+        background: var(--mac-fill-primary);
+        color: var(--mac-text-primary);
+    }
+    .mac-search-icon-btn .hgi {
+        font-size: 15px;
+    }
+    .hui-topbar:has(.mac-search-icon-btn) .mac-search-pill {
+        display: none;
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        min-width: 0;
+    }
+    .hui-topbar.mobile-search-open .mac-search-pill {
+        display: flex;
+    }
+    .mac-search-pill {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0 11px;
+    }
+    .mac-toolbar-actions .mac-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        height: 34px;
+        padding: 0 11px;
+        font-size: 12.5px;
+    }
+    .mac-hero-actions {
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+    .mac-hero-actions .mac-btn {
+        padding: 0 11px;
+        height: 36px;
+        font-size: 12px;
+        gap: 5px;
+        white-space: nowrap;
+    }
+    .mac-hero-actions .mac-btn .hgi {
+        font-size: 14px;
+    }
+    .mac-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+    }
+    .mac-filter-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+    }
+    .mac-filter-form .mac-btn {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+    .mac-filter-select {
+        width: 100%;
+        min-width: 0;
+    }
+    .mac-segmented {
+        display: flex;
+        width: 100%;
+    }
+    .mac-hero {
+        padding: 16px;
     }
 }

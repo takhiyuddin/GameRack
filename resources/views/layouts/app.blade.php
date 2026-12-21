@@ -264,6 +264,7 @@
                     <i class="hgi hgi-stroke {{ $pageIcon }}" aria-hidden="true"></i>
                     <h1 class="mac-toolbar-title">@yield('page_title', 'Katalog Game')</h1>
                 </div>
+                @yield('topbar_left_extra')
             </div>
             <div class="mac-toolbar-actions">
                 @yield('toolbar_actions')
@@ -422,10 +423,27 @@
         if (e.key === 'Escape') {
             closePopover();
             if (shell) shell.classList.remove('mobile-sidebar-open');
+            const topbar = document.querySelector('.hui-topbar');
+            if (topbar) topbar.classList.remove('mobile-search-open');
         }
     });
 
-    // 4. Help & Information toggle
+    // 4. Mobile search icon toggle
+    const mobileSearchToggle = document.getElementById('mobile-search-toggle');
+    if (mobileSearchToggle) {
+        const topbar = mobileSearchToggle.closest('.hui-topbar');
+        mobileSearchToggle.addEventListener('click', function () {
+            if (!topbar) return;
+            const isOpen = topbar.classList.toggle('mobile-search-open');
+            mobileSearchToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            if (isOpen) {
+                const input = topbar.querySelector('.mac-search-pill input');
+                if (input) input.focus();
+            }
+        });
+    }
+
+    // 5. Help & Information toggle
     if (infoToggle && infoCard) {
         infoToggle.addEventListener('click', function () {
             infoCard.classList.toggle('open');
