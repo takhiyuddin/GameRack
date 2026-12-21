@@ -283,7 +283,9 @@ class RawgApiService
             'message' => "Berhasil mengimpor {$title} ke katalog lokal.",
         ]);
 
-        return $game->load(['genres', 'platforms']);
+        app(TranslationService::class)->translateGameIfNeeded($game);
+
+        return $game->fresh(['genres', 'platforms']);
     }
 
     public function syncPopularGamesForYear(int $year = 2026, int $limit = 12): int
@@ -448,6 +450,8 @@ class RawgApiService
             'website_url' => $detail['website'] ?? $game->website_url,
             'metacritic' => isset($detail['metacritic']) ? (int) $detail['metacritic'] : $game->metacritic,
         ]);
+
+        app(TranslationService::class)->translateGameIfNeeded($game);
     }
 
     private function uniqueGameSlug(string $base): string

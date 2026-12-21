@@ -14,7 +14,9 @@ class Game extends Model
         'title',
         'slug',
         'summary',
+        'summary_id',
         'description',
+        'description_id',
         'cover_image',
         'release_date',
         'metacritic',
@@ -80,5 +82,35 @@ class Game extends Model
         }
 
         return 'red';
+    }
+
+    public function localizedSummary(string $lang = 'id'): string
+    {
+        if ($lang === 'en' && $this->source === 'rawg') {
+            return (string) ($this->summary ?: '');
+        }
+
+        return (string) ($this->summary_id ?: ($this->summary ?: ''));
+    }
+
+    public function localizedDescription(string $lang = 'id'): string
+    {
+        if ($lang === 'en' && $this->source === 'rawg') {
+            return (string) ($this->description ?: ($this->summary ?: ''));
+        }
+
+        return (string) ($this->description_id ?: ($this->description ?: ($this->summary_id ?: ($this->summary ?: ''))));
+    }
+
+    public function hasTranslationToggle(): bool
+    {
+        if ($this->source !== 'rawg' || empty($this->description_id)) {
+            return false;
+        }
+
+        $original = trim((string) ($this->description ?: $this->summary));
+        $translated = trim((string) $this->description_id);
+
+        return $original !== '' && $translated !== '' && $original !== $translated;
     }
 }

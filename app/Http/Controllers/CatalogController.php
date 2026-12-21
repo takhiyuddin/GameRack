@@ -6,12 +6,13 @@ use App\Models\Game;
 use App\Models\Genre;
 use App\Models\Platform;
 use App\Services\RawgApiService;
+use App\Services\TranslationService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CatalogController extends Controller
 {
-    public function index(Request $request, RawgApiService $rawg): View
+    public function index(Request $request, RawgApiService $rawg, TranslationService $translator): View
     {
         $search = trim((string) $request->query('q', ''));
         $genreSlug = trim((string) $request->query('genre', ''));
@@ -73,6 +74,13 @@ class CatalogController extends Controller
                 ->first()
             : null;
 
+        if ($featuredGame && $featuredGame->source === 'rawg' && empty($featuredGame->summary_id)) {
+            $rawg->enrichGameIfNeeded($featuredGame);
+            $featuredGame->refresh();
+            $translator->translateGameIfNeeded($featuredGame);
+            $featuredGame->refresh();
+        }
+
         $genres = Genre::query()->withCount('games')->orderBy('name')->get();
         $platforms = Platform::query()->withCount('games')->orderBy('name')->get();
 
@@ -94,13 +102,16 @@ class CatalogController extends Controller
         ));
     }
 
-    public function show(Request $request, Game $game, RawgApiService $rawg): View
+    public function show(Request $request, Game $game, RawgApiService $rawg, TranslationService $translator): View
     {
         if (! $game->is_published && (! $request->user() || ! $request->user()->isAdmin())) {
             abort(404);
         }
 
         $rawg->enrichGameIfNeeded($game);
+        $game->refresh();
+
+        $translator->translateGameIfNeeded($game);
         $game->refresh();
 
         $game->load([

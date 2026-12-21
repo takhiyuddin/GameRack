@@ -685,6 +685,36 @@ a {
     box-shadow: var(--shadow-segment);
 }
 
+.mac-lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: var(--radius-pill);
+    background: var(--mac-fill-secondary);
+    border: 1px solid var(--mac-separator);
+    gap: 2px;
+}
+
+.mac-lang-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mac-text-secondary);
+    cursor: pointer;
+    line-height: 1.2;
+}
+
+.mac-lang-btn.active {
+    background: var(--mac-surface);
+    color: var(--mac-text-primary);
+    font-weight: 600;
+    box-shadow: var(--shadow-segment);
+}
+
 /* ==========================================================================
    Surfaces, Cards, Group Boxes & Form Controls
    ========================================================================== */

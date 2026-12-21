@@ -40,8 +40,37 @@
                         <span style="font-size:12.5px; color:var(--mac-text-tertiary);">{{ $game->playtime }} jam rata-rata &middot; {{ $game->wishlists_count }} wishlist</span>
                     </div>
 
-                    <h2 style="font-size:18px; margin:0 0 8px 0;">Tentang Game</h2>
-                    <p style="color:var(--mac-text-secondary); margin:0; white-space:pre-line;">{{ $game->description ?: $game->summary }}</p>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; flex-wrap:wrap;">
+                        <h2 style="font-size:18px; margin:0;">Tentang Game</h2>
+                        @if($game->hasTranslationToggle())
+                            <div class="mac-lang-toggle" role="group" aria-label="Pilih bahasa deskripsi">
+                                <button type="button" class="mac-lang-btn active" data-lang="id">Indonesia</button>
+                                <button type="button" class="mac-lang-btn" data-lang="en">English</button>
+                            </div>
+                        @endif
+                    </div>
+
+                    <p id="game-desc-id" style="color:var(--mac-text-secondary); margin:0; white-space:pre-line;">{{ $game->localizedDescription('id') }}</p>
+                    @if($game->hasTranslationToggle())
+                        <p id="game-desc-en" style="color:var(--mac-text-secondary); margin:0; white-space:pre-line; display:none;">{{ $game->localizedDescription('en') }}</p>
+                        <script>
+                            (function () {
+                                const btns = document.querySelectorAll('.mac-lang-btn');
+                                const descId = document.getElementById('game-desc-id');
+                                const descEn = document.getElementById('game-desc-en');
+                                btns.forEach(function (btn) {
+                                    btn.addEventListener('click', function () {
+                                        const lang = btn.getAttribute('data-lang');
+                                        btns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+                                        if (descId && descEn) {
+                                            descId.style.display = lang === 'id' ? '' : 'none';
+                                            descEn.style.display = lang === 'en' ? '' : 'none';
+                                        }
+                                    });
+                                });
+                            })();
+                        </script>
+                    @endif
                 </div>
             </div>
 

@@ -46,7 +46,7 @@
                     @endif
                 </div>
                 <p style="color:var(--mac-text-secondary); margin:0 0 14px 0; font-size:14px;">
-                    {{ $featuredGame->summary }}
+                    {{ $featuredGame->localizedSummary('id') }}
                 </p>
                 <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;">
                     @foreach($featuredGame->genres as $g)
