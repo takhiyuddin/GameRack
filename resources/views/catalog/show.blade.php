@@ -130,7 +130,12 @@
                     <div style="padding:14px 18px; border-bottom:1px solid var(--mac-separator);">
                         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
                             <div style="display:flex; align-items:center; gap:8px;">
-                                <div class="mac-avatar" style="width:26px; height:26px; font-size:11px; background:{{ $review->user->avatar_color ?? '#007AFF' }};">
+                                <div class="mac-avatar" @style([
+                                    'width: 26px',
+                                    'height: 26px',
+                                    'font-size: 11px',
+                                    'background: ' . ($review->user->avatar_color ?? '#007AFF'),
+                                ])>
                                     {{ $review->user->initials() }}
                                 </div>
                                 <strong>{{ $review->user->name }}</strong>
