@@ -33,11 +33,13 @@ class TranslationService
             return false;
         }
 
-        $translatedDescription = $this->translateToIndonesian($sourceDescription);
+        $cleanSource = Game::cleanDisplayText($sourceDescription);
+        $translatedDescription = $this->translateToIndonesian($cleanSource);
         if (! $translatedDescription) {
             return false;
         }
 
+        $translatedDescription = Game::cleanDisplayText($translatedDescription);
         $translatedSummary = Str::limit(
             preg_replace('/\s+/', ' ', trim($translatedDescription)),
             280

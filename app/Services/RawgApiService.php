@@ -203,7 +203,7 @@ class RawgApiService
 
         $slug = $existing?->slug ?? $this->uniqueGameSlug($slugBase);
 
-        $descriptionRaw = (string) ($detail['description_raw'] ?? strip_tags((string) ($detail['description'] ?? '')));
+        $descriptionRaw = Game::cleanDisplayText((string) ($detail['description_raw'] ?? strip_tags((string) ($detail['description'] ?? ''))));
         $summary = Str::limit(preg_replace('/\s+/', ' ', trim($descriptionRaw)), 280);
 
         $developer = collect($detail['developers'] ?? [])->pluck('name')->implode(', ') ?: ($detail['developer'] ?? null);
@@ -436,7 +436,7 @@ class RawgApiService
             return;
         }
 
-        $descriptionRaw = (string) ($detail['description_raw'] ?? strip_tags((string) ($detail['description'] ?? '')));
+        $descriptionRaw = Game::cleanDisplayText((string) ($detail['description_raw'] ?? strip_tags((string) ($detail['description'] ?? ''))));
         $summary = Str::limit(preg_replace('/\s+/', ' ', trim($descriptionRaw)), 280);
         $developer = collect($detail['developers'] ?? [])->pluck('name')->implode(', ') ?: null;
         $publisher = collect($detail['publishers'] ?? [])->pluck('name')->implode(', ') ?: null;

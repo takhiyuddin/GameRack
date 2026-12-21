@@ -84,22 +84,39 @@ class Game extends Model
         return 'red';
     }
 
+    public static function cleanDisplayText(?string $text): string
+    {
+        $text = (string) $text;
+        if ($text === '') {
+            return '';
+        }
+
+        $text = preg_replace('/\*{2,}/', '', $text) ?? $text;
+        $text = preg_replace('/\*\s+\*/', '', $text) ?? $text;
+        $text = preg_replace('/^[ \t]*\*+[ \t]*/m', '', $text) ?? $text;
+        $text = str_replace('*', '', $text);
+        $text = preg_replace('/[ \t]{2,}/', ' ', $text) ?? $text;
+        $text = preg_replace('/^[ \t]+/m', '', $text) ?? $text;
+
+        return trim($text);
+    }
+
     public function localizedSummary(string $lang = 'id'): string
     {
         if ($lang === 'en' && $this->source === 'rawg') {
-            return (string) ($this->summary ?: '');
+            return self::cleanDisplayText($this->summary ?: '');
         }
 
-        return (string) ($this->summary_id ?: ($this->summary ?: ''));
+        return self::cleanDisplayText($this->summary_id ?: ($this->summary ?: ''));
     }
 
     public function localizedDescription(string $lang = 'id'): string
     {
         if ($lang === 'en' && $this->source === 'rawg') {
-            return (string) ($this->description ?: ($this->summary ?: ''));
+            return self::cleanDisplayText($this->description ?: ($this->summary ?: ''));
         }
 
-        return (string) ($this->description_id ?: ($this->description ?: ($this->summary_id ?: ($this->summary ?: ''))));
+        return self::cleanDisplayText($this->description_id ?: ($this->description ?: ($this->summary_id ?: ($this->summary ?: ''))));
     }
 
     public function hasTranslationToggle(): bool
@@ -108,8 +125,8 @@ class Game extends Model
             return false;
         }
 
-        $original = trim((string) ($this->description ?: $this->summary));
-        $translated = trim((string) $this->description_id);
+        $original = self::cleanDisplayText($this->description ?: $this->summary);
+        $translated = self::cleanDisplayText($this->description_id);
 
         return $original !== '' && $translated !== '' && $original !== $translated;
     }
