@@ -24,7 +24,7 @@
     <section class="mac-two-col">
         {{-- Left Column: Cover, Description, Reviews --}}
         <div style="display:flex; flex-direction:column; gap:14px;">
-            <div class="mac-card" style="overflow:hidden;">
+            <div class="mac-card" style="overflow:hidden;" data-aos="fade-up" data-aos-duration="480">
                 <div class="mac-media-frame">
                     <img src="{{ $game->cover_image ?: '/images/covers/default-cover.svg' }}" alt="{{ $game->title }}" onerror="this.src='/images/covers/default-cover.svg'">
                 </div>
@@ -80,7 +80,7 @@
                 $selectedRating = (int) old('rating', $userReview?->rating ?? 5);
                 $pickerStarPath = 'M12 2.25c.46 0 .88.26 1.08.67l2.36 4.78 5.28.77c.46.07.84.39.98.83.14.44.02.92-.31 1.24l-3.82 3.72.9 5.26c.08.46-.11.92-.48 1.19-.38.27-.88.31-1.29.09L12 18.32l-4.7 2.48c-.41.22-.91.18-1.29-.09-.37-.27-.56-.73-.48-1.19l.9-5.26-3.82-3.72a1.2 1.2 0 0 1-.31-1.24c.14-.44.52-.76.98-.83l5.28-.77 2.36-4.78c.2-.41.62-.67 1.08-.67Z';
             @endphp
-            <div class="mac-group-box">
+            <div class="mac-group-box" data-aos="fade-up" data-aos-duration="480" data-aos-delay="60">
                 <div class="mac-group-header">
                     <h3 class="mac-group-title">Ulasan Pengguna ({{ $game->reviews->count() }})</h3>
                     @if($communityAvg !== null)
@@ -160,7 +160,7 @@
 
         {{-- Right Column: Wishlist Control + Metadata --}}
         <div style="display:flex; flex-direction:column; gap:14px;">
-            <div class="mac-group-box">
+            <div class="mac-group-box" data-aos="fade-up" data-aos-duration="480" data-aos-delay="80">
                 <div class="mac-group-header">
                     <h3 class="mac-group-title">Status Wishlist Saya</h3>
                 </div>
@@ -224,7 +224,7 @@
                 </div>
             </div>
 
-            <div class="mac-group-box">
+            <div class="mac-group-box" data-aos="fade-up" data-aos-duration="480" data-aos-delay="120">
                 <div class="mac-group-header">
                     <h3 class="mac-group-title">Informasi Teknis</h3>
                 </div>
@@ -260,7 +260,7 @@
     </section>
 
     @if($relatedGames->isNotEmpty())
-        <section>
+        <section data-aos="fade-up" data-aos-duration="480">
             <h3 style="margin:6px 0 10px 4px; font-size:15px;">Game Serupa di Katalog</h3>
             <div class="mac-game-grid">
                 @foreach($relatedGames as $rel)

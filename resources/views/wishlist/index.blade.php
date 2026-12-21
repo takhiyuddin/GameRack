@@ -16,7 +16,7 @@
 @endsection
 
 @section('content')
-    <section class="mac-filter-bar">
+    <section class="mac-filter-bar" data-aos="fade-up" data-aos-duration="420">
         <div class="mac-segmented">
             <a href="{{ route('wishlist.index') }}" class="mac-segment {{ $status === '' ? 'active' : '' }}">Semua ({{ $counts['all'] }})</a>
             @foreach(\App\Models\Wishlist::STATUSES as $key => $label)
@@ -57,7 +57,7 @@
                         default => 'mac-badge-green',
                     };
                 @endphp
-                <div class="mac-group-box">
+                <div class="mac-group-box" data-aos="fade-up" data-aos-duration="450" data-aos-delay="{{ min($loop->index * 50, 200) }}">
                     <div class="mac-group-header">
                         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                             <a href="{{ route('catalog.show', $item->game->slug) }}" style="font-weight:700; font-size:15px;">{{ $item->game->title }}</a>

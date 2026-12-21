@@ -6,7 +6,7 @@
 
 @section('content')
     <section class="mac-two-col">
-        <div class="mac-group-box">
+        <div class="mac-group-box" data-aos="fade-up" data-aos-duration="460">
             <div class="mac-group-header">
                 <h2 class="mac-group-title">Daftar Genre ({{ $genres->count() }})</h2>
             </div>
@@ -53,7 +53,7 @@
             </div>
         </div>
 
-        <div class="mac-group-box">
+        <div class="mac-group-box" data-aos="fade-up" data-aos-duration="460" data-aos-delay="80">
             <div class="mac-group-header">
                 <h2 class="mac-group-title">Tambah Genre Baru</h2>
             </div>

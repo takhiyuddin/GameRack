@@ -26,7 +26,7 @@
         </div>
     @endif
 
-    <section class="mac-kpi-grid">
+    <section class="mac-kpi-grid" data-aos="fade-up" data-aos-duration="450">
         <div class="mac-kpi-card">
             <div class="mac-kpi-label" style="display:flex; align-items:center; justify-content:space-between;">
                 <span>Total Katalog Game</span>
@@ -62,7 +62,7 @@
     </section>
 
     <section class="mac-two-col">
-        <div class="mac-group-box">
+        <div class="mac-group-box" data-aos="fade-up" data-aos-duration="460" data-aos-delay="50">
             <div class="mac-group-header">
                 <h2 class="mac-group-title">Game Terpopuler di Wishlist</h2>
                 <a href="{{ route('admin.games.index') }}" class="mac-btn mac-btn-sm">Kelola Semua</a>
@@ -107,7 +107,7 @@
             </div>
         </div>
 
-        <div class="mac-group-box">
+        <div class="mac-group-box" data-aos="fade-up" data-aos-duration="460" data-aos-delay="100">
             <div class="mac-group-header">
                 <h2 class="mac-group-title">Log Sinkronisasi RAWG API</h2>
                 <a href="{{ route('admin.settings.index') }}" class="mac-btn mac-btn-sm">Pengaturan</a>
@@ -146,7 +146,7 @@
         </div>
     </section>
 
-    <section class="mac-group-box">
+    <section class="mac-group-box" data-aos="fade-up" data-aos-duration="480" data-aos-delay="120">
         <div class="mac-group-header">
             <h2 class="mac-group-title">Ulasan Pengguna Terbaru</h2>
             <a href="{{ route('admin.moderation.index') }}" class="mac-btn mac-btn-sm">Moderasi</a>

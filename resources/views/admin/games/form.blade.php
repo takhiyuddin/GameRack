@@ -21,7 +21,7 @@
         @csrf
         @if($isEdit) @method('PUT') @endif
 
-        <div class="mac-group-box">
+        <div class="mac-group-box" data-aos="fade-up" data-aos-duration="460">
             <div class="mac-group-header">
                 <h2 class="mac-group-title">Informasi Utama Game</h2>
                 <button type="submit" class="mac-btn mac-btn-primary">

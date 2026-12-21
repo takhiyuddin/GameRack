@@ -9,7 +9,7 @@
         @csrf
         @method('PUT')
 
-        <div class="mac-group-box">
+        <div class="mac-group-box" data-aos="fade-up" data-aos-duration="460">
             <div class="mac-group-header">
                 <h2 class="mac-group-title">Konfigurasi RAWG Video Games Database API</h2>
                 <span class="mac-badge {{ $hasApiKey ? 'mac-badge-green' : 'mac-badge-orange' }}">
@@ -56,7 +56,7 @@
         </div>
     </form>
 
-    <div class="mac-group-box">
+    <div class="mac-group-box" data-aos="fade-up" data-aos-duration="460" data-aos-delay="80">
         <div class="mac-group-header">
             <h2 class="mac-group-title">Uji Koneksi RAWG API &amp; Info Sistem</h2>
             <form action="{{ route('admin.settings.test-rawg') }}" method="POST">

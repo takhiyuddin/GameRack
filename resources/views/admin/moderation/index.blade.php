@@ -5,7 +5,7 @@
 @section('page_subtitle', 'Pantau aktivitas wishlist anggota dan moderasi ulasan komunitas')
 
 @section('content')
-    <section class="mac-filter-bar">
+    <section class="mac-filter-bar" data-aos="fade-up" data-aos-duration="420">
         <div class="mac-segmented">
             <a href="{{ route('admin.moderation.index') }}" class="mac-segment {{ $status === '' ? 'active' : '' }}">Semua Wishlist</a>
             @foreach(\App\Models\Wishlist::STATUSES as $key => $label)
@@ -14,7 +14,7 @@
         </div>
     </section>
 
-    <section class="mac-group-box">
+    <section class="mac-group-box" data-aos="fade-up" data-aos-duration="460" data-aos-delay="50">
         <div class="mac-group-header">
             <h2 class="mac-group-title">Daftar Wishlist Pengguna ({{ $wishlists->total() }})</h2>
         </div>
@@ -59,7 +59,7 @@
         </div>
     </section>
 
-    <section class="mac-group-box">
+    <section class="mac-group-box" data-aos="fade-up" data-aos-duration="460" data-aos-delay="100">
         <div class="mac-group-header">
             <h2 class="mac-group-title">Moderasi Ulasan Komunitas ({{ $reviews->total() }})</h2>
         </div>

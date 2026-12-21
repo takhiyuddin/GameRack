@@ -51,7 +51,7 @@
         </div>
     @endif
 
-    <section class="mac-filter-bar">
+    <section class="mac-filter-bar" data-aos="fade-up" data-aos-duration="420">
         <form action="{{ route('catalog.rawg') }}" method="GET" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
             <input type="text" name="q" value="{{ $search }}" class="mac-input" style="width:220px;" placeholder="Kata kunci (mis. Zelda, GTA)">
             <select name="genre" class="mac-select" style="width:auto;">
@@ -85,7 +85,7 @@
                 $meta = $item['metacritic'] ?? null;
                 $metaTone = $meta === null ? 'neutral' : ($meta >= 80 ? 'green' : ($meta >= 60 ? 'orange' : 'red'));
             @endphp
-            <article class="mac-game-card">
+            <article class="mac-game-card" data-aos="fade-up" data-aos-duration="450" data-aos-delay="{{ ($loop->index % 4) * 50 }}">
                 <div class="mac-media-frame">
                     <img src="{{ $item['background_image'] ?? '/images/covers/default-cover.svg' }}" alt="{{ $item['name'] ?? 'Game' }}" onerror="this.src='/images/covers/default-cover.svg'">
                 </div>

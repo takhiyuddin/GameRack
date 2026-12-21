@@ -30,7 +30,7 @@
 
 @section('content')
     @if($featuredGame)
-        <section class="mac-hero">
+        <section class="mac-hero" data-aos="fade-up" data-aos-duration="480">
             <div>
                 <div class="mac-eyebrow" style="margin-bottom:6px;">{{ $isGuest2026View ? 'Populer 2026' : 'Pilihan Utama' }}</div>
                 <h2 style="font-size:26px; font-weight:700; letter-spacing:-0.03em; margin:0 0 8px 0;">
@@ -92,7 +92,7 @@
     @endif
 
     {{-- Filter & Segmented Sort Bar --}}
-    <section class="mac-filter-bar">
+    <section class="mac-filter-bar" data-aos="fade-up" data-aos-duration="420" data-aos-delay="50">
         <form action="{{ route('catalog.index') }}" method="GET" class="mac-filter-form">
             @if($search)<input type="hidden" name="q" value="{{ $search }}">@endif
             <select name="genre" class="mac-select mac-filter-select" onchange="this.form.submit()">
@@ -165,7 +165,7 @@
     @else
         <section class="mac-game-grid">
             @foreach($games as $game)
-                <article class="mac-game-card">
+                <article class="mac-game-card" data-aos="fade-up" data-aos-duration="450" data-aos-delay="{{ ($loop->index % 4) * 50 }}">
                     <a href="{{ route('catalog.show', $game->slug) }}" class="mac-media-frame">
                         <img src="{{ $game->cover_image ?: '/images/covers/default-cover.svg' }}" alt="{{ $game->title }}" onerror="this.src='/images/covers/default-cover.svg'">
                     </a>

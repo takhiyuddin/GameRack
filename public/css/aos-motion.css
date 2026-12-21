@@ -1,0 +1,128 @@
+/* ==========================================================================
+   GameRack — Global Page Transitions & Scroll Reveal (AOS) Motion System
+   GPU-only (opacity & transform), natural easing, mobile-friendly
+   ========================================================================== */
+
+:root {
+    --gr-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --gr-ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* 1. Page Enter / Leave Transition */
+.gr-page-transition {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+        opacity 340ms var(--gr-ease-out),
+        transform 340ms var(--gr-ease-out);
+    will-change: opacity, transform;
+}
+
+.gr-page-transition.is-entered {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gr-page-transition.is-leaving {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+        opacity 180ms var(--gr-ease-in),
+        transform 180ms var(--gr-ease-in);
+    pointer-events: none;
+}
+
+/* 2. Scroll Reveal (data-aos) */
+html.aos-ready [data-aos] {
+    opacity: 0;
+    transition-property: opacity, transform;
+    transition-duration: var(--aos-duration, 450ms);
+    transition-timing-function: var(--gr-ease-out);
+    transition-delay: var(--aos-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+html.aos-ready [data-aos="fade-up"] {
+    transform: translateY(14px);
+}
+
+html.aos-ready [data-aos="fade-down"] {
+    transform: translateY(-12px);
+}
+
+html.aos-ready [data-aos="fade-in"] {
+    transform: none;
+}
+
+html.aos-ready [data-aos="zoom-in"] {
+    transform: scale(0.975);
+}
+
+html.aos-ready [data-aos].aos-animate {
+    opacity: 1;
+    transform: none;
+}
+
+/* 3. Subtle Micro-Interactions */
+.mac-btn {
+    transition:
+        background-color 160ms var(--gr-ease-out),
+        border-color 160ms var(--gr-ease-out),
+        color 160ms var(--gr-ease-out),
+        transform 140ms var(--gr-ease-out),
+        box-shadow 160ms var(--gr-ease-out);
+}
+
+.mac-btn:active {
+    transform: scale(0.975);
+}
+
+.mac-game-card {
+    transition:
+        transform 220ms var(--gr-ease-out),
+        box-shadow 220ms var(--gr-ease-out),
+        border-color 220ms var(--gr-ease-out);
+}
+
+.mac-game-card:hover {
+    transform: translateY(-2px);
+}
+
+.mac-alert {
+    animation: grAlertIn 280ms var(--gr-ease-out) both;
+}
+
+@keyframes grAlertIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile tuning: slightly shorter travel distance for snappier feel */
+@media (max-width: 680px) {
+    html.aos-ready [data-aos="fade-up"] {
+        transform: translateY(10px);
+    }
+    .mac-game-card:hover {
+        transform: none;
+    }
+}
+
+/* Accessibility: respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .gr-page-transition,
+    .gr-page-transition.is-entered,
+    .gr-page-transition.is-leaving,
+    html.aos-ready [data-aos],
+    html.aos-ready [data-aos].aos-animate {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}

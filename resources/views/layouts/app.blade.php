@@ -7,6 +7,7 @@
     <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
     <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
     <link rel="stylesheet" href="{{ asset('css/macos27.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/aos-motion.css') }}">
 </head>
 <body>
 @php
@@ -271,7 +272,7 @@
             </div>
         </header>
 
-        <div class="hui-content">
+        <div class="hui-content gr-page-transition">
             @if(session('success'))
                 <div class="mac-alert mac-alert-success" id="flash-success">
                     <span style="display:inline-flex; align-items:center; gap:8px;">
@@ -451,5 +452,6 @@
     }
 })();
 </script>
+<script src="{{ asset('js/aos-motion.js') }}" defer></script>
 </body>
 </html>

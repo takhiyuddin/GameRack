@@ -7,10 +7,11 @@
     <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
     <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
     <link rel="stylesheet" href="{{ asset('css/macos27.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/aos-motion.css') }}">
 </head>
 <body>
 <div class="mac-auth-wrap">
-    <div class="mac-auth-window">
+    <div class="mac-auth-window gr-page-transition">
         <div style="display:flex; align-items:center; justify-content:flex-start; margin-bottom:14px;">
             <a href="{{ route('catalog.index') }}" class="mac-btn mac-btn-sm">
                 <i class="hgi hgi-stroke hgi-arrow-left-02" aria-hidden="true"></i>
@@ -55,5 +56,6 @@
         </p>
     </div>
 </div>
+<script src="{{ asset('js/aos-motion.js') }}" defer></script>
 </body>
 </html>

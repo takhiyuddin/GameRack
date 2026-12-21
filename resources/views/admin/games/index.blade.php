@@ -16,7 +16,7 @@
 @endsection
 
 @section('content')
-    <section class="mac-filter-bar">
+    <section class="mac-filter-bar" data-aos="fade-up" data-aos-duration="420">
         <div class="mac-segmented">
             <a href="{{ route('admin.games.index', ['q' => $search]) }}" class="mac-segment {{ $source === '' ? 'active' : '' }}">Semua Sumber</a>
             <a href="{{ route('admin.games.index', ['q' => $search, 'source' => 'rawg']) }}" class="mac-segment {{ $source === 'rawg' ? 'active' : '' }}">Dari RAWG API</a>
@@ -33,7 +33,7 @@
         </form>
     </section>
 
-    <section class="mac-group-box">
+    <section class="mac-group-box" data-aos="fade-up" data-aos-duration="460" data-aos-delay="60">
         <div class="mac-table-wrap">
             <table class="mac-table">
                 <thead>
