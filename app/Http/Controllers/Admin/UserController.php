@@ -18,8 +18,7 @@ class UserController extends Controller
             ->withCount(['wishlists', 'reviews', 'createdGames'])
             ->orderByDesc('role')
             ->latest()
-            ->paginate(10)
-            ->withQueryString();
+            ->get();
 
         return view('admin.users.index', compact('users'));
     }

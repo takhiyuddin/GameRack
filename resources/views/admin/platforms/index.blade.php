@@ -8,7 +8,7 @@
     <section class="mac-two-col">
         <div class="mac-group-box">
             <div class="mac-group-header">
-                <h2 class="mac-group-title">Daftar Platform ({{ $platforms->total() }})</h2>
+                <h2 class="mac-group-title">Daftar Platform ({{ $platforms->count() }})</h2>
             </div>
             <div class="mac-table-wrap">
                 <table class="mac-table">
@@ -50,7 +50,6 @@
                     </tbody>
                 </table>
             </div>
-            @include('partials.pagination', ['paginator' => $platforms, 'label' => 'platform', 'embedded' => true])
         </div>
 
         <div class="mac-group-box">

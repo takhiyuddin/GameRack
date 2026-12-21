@@ -157,18 +157,17 @@
         @endforelse
     </section>
 
-    @php
-        $rawgCount = count($results);
-        $rawgFrom = $rawgCount > 0 ? (($page - 1) * 12) + 1 : 0;
-        $rawgTo = $rawgCount > 0 ? (($page - 1) * 12) + $rawgCount : 0;
-        $rawgTotal = max((int) $totalCount, $rawgTo);
-    @endphp
-    @include('partials.pagination', [
-        'from' => $rawgFrom,
-        'to' => $rawgTo,
-        'total' => $rawgTotal,
-        'label' => 'game',
-        'prevUrl' => ($mode === 'live' && $hasPrev) ? route('catalog.rawg', ['q' => $search, 'genre' => $genre, 'ordering' => $ordering, 'page' => $page - 1]) : null,
-        'nextUrl' => ($mode === 'live' && $hasNext) ? route('catalog.rawg', ['q' => $search, 'genre' => $genre, 'ordering' => $ordering, 'page' => $page + 1]) : null,
-    ])
+    @if($mode === 'live' && ($hasPrev || $hasNext))
+        <div class="mac-pagination">
+            <span>Halaman {{ $page }}</span>
+            <div style="display:flex; gap:6px;">
+                @if($hasPrev)
+                    <a href="{{ route('catalog.rawg', ['q' => $search, 'genre' => $genre, 'ordering' => $ordering, 'page' => $page - 1]) }}" class="mac-btn mac-btn-sm">Sebelumnya</a>
+                @endif
+                @if($hasNext)
+                    <a href="{{ route('catalog.rawg', ['q' => $search, 'genre' => $genre, 'ordering' => $ordering, 'page' => $page + 1]) }}" class="mac-btn mac-btn-sm">Berikutnya</a>
+                @endif
+            </div>
+        </div>
+    @endif
 @endsection

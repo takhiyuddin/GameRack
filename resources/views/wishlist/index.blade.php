@@ -117,7 +117,5 @@
                 </div>
             @endforeach
         </div>
-
-        @include('partials.pagination', ['paginator' => $wishlists, 'label' => 'wishlist'])
     @endif
 @endsection

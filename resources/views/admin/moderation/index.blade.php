@@ -57,7 +57,6 @@
                 </tbody>
             </table>
         </div>
-        @include('partials.pagination', ['paginator' => $wishlists, 'label' => 'wishlist', 'embedded' => true])
     </section>
 
     <section class="mac-group-box">
@@ -118,6 +117,5 @@
                 </tbody>
             </table>
         </div>
-        @include('partials.pagination', ['paginator' => $reviews, 'label' => 'ulasan', 'embedded' => true])
     </section>
 @endsection

@@ -8,7 +8,7 @@
     <section class="mac-two-col">
         <div class="mac-group-box">
             <div class="mac-group-header">
-                <h2 class="mac-group-title">Daftar Pengguna ({{ $users->total() }})</h2>
+                <h2 class="mac-group-title">Daftar Pengguna ({{ $users->count() }})</h2>
             </div>
             <div class="mac-table-wrap">
                 <table class="mac-table">
@@ -61,7 +61,6 @@
                     </tbody>
                 </table>
             </div>
-            @include('partials.pagination', ['paginator' => $users, 'label' => 'pengguna', 'embedded' => true])
         </div>
 
         <div class="mac-group-box">
