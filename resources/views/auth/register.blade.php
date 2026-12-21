@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun — GameVault</title>
+    <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
+    <link rel="stylesheet" href="{{ asset('css/macos27.css') }}">
+</head>
+<body>
+<div class="mac-auth-wrap">
+    <div class="mac-auth-window">
+        <div class="mac-window-chrome">
+            <div class="mac-traffic-lights" aria-hidden="true">
+                <span class="mac-dot mac-dot-red"></span>
+                <span class="mac-dot mac-dot-yellow"></span>
+                <span class="mac-dot mac-dot-green"></span>
+            </div>
+            <a href="{{ route('catalog.index') }}" class="mac-btn mac-btn-sm">
+                <i class="hgi hgi-stroke hgi-arrow-left-02" aria-hidden="true"></i>
+                <span>Katalog</span>
+            </a>
+        </div>
+
+        <div style="text-align:center; margin-bottom:18px;">
+            <div class="mac-brand-icon" style="margin:0 auto 10px auto; width:44px; height:44px;">
+                <i class="hgi hgi-stroke hgi-game-controller-03" style="font-size:22px;" aria-hidden="true"></i>
+            </div>
+            <h1 style="font-size:20px; margin:0 0 4px 0; letter-spacing:-0.02em;">Buat Akun GameVault</h1>
+            <p style="margin:0; color:var(--mac-text-tertiary); font-size:13px;">Simpan daftar game favorit dan ulasan Anda</p>
+        </div>
+
+        @if($errors->any())
+            <div class="mac-alert mac-alert-error" style="margin-bottom:14px;">
+                <span>{{ $errors->first() }}</span>
+            </div>
+        @endif
+
+        <form action="{{ route('register.submit') }}" method="POST" style="display:flex; flex-direction:column; gap:12px;">
+            @csrf
+            <div>
+                <label class="mac-label" style="padding-top:0; margin-bottom:4px;">Nama Lengkap</label>
+                <input type="text" name="name" class="mac-input" value="{{ old('name') }}" placeholder="Nama Anda" required autofocus>
+            </div>
+            <div>
+                <label class="mac-label" style="padding-top:0; margin-bottom:4px;">Alamat Email</label>
+                <input type="email" name="email" class="mac-input" value="{{ old('email') }}" placeholder="nama@email.com" required>
+            </div>
+            <div>
+                <label class="mac-label" style="padding-top:0; margin-bottom:4px;">Kata Sandi (min. 8 karakter)</label>
+                <input type="password" name="password" class="mac-input" required>
+            </div>
+            <div>
+                <label class="mac-label" style="padding-top:0; margin-bottom:4px;">Konfirmasi Kata Sandi</label>
+                <input type="password" name="password_confirmation" class="mac-input" required>
+            </div>
+            <button type="submit" class="mac-btn mac-btn-primary" style="width:100%; height:38px;">
+                <i class="hgi hgi-stroke hgi-add-01" aria-hidden="true"></i>
+                <span>Daftar Akun</span>
+            </button>
+        </form>
+
+        <p style="text-align:center; margin:16px 0 0 0; font-size:13px; color:var(--mac-text-secondary);">
+            Sudah punya akun? <a href="{{ route('login') }}" style="color:var(--mac-blue); font-weight:600;">Masuk di sini</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

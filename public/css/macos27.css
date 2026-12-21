@@ -1,0 +1,1247 @@
+/* ==========================================================================
+   macOS 27 UI Kit (Liquid Glass - Light Mode) Design System for GameVault
+   Faithful Light Mode tokens derived from Apple Design Resources (macOS 27)
+   ========================================================================== */
+
+:root {
+    /* Canvas & Surfaces */
+    --mac-canvas: #F2F3F7;
+    --mac-canvas-subtle: #EAECEF;
+    --mac-surface: #FFFFFF;
+    --mac-surface-secondary: #F8F9FB;
+    --mac-glass-sidebar: rgba(255, 255, 255, 0.78);
+    --mac-glass-toolbar: rgba(255, 255, 255, 0.82);
+    --mac-glass-pill: rgba(255, 255, 255, 0.90);
+
+    /* Borders & Separators */
+    --mac-border: rgba(0, 0, 0, 0.08);
+    --mac-border-strong: rgba(0, 0, 0, 0.14);
+    --mac-separator: rgba(0, 0, 0, 0.06);
+    --mac-specular: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+
+    /* Fills */
+    --mac-fill-primary: rgba(118, 118, 128, 0.14);
+    --mac-fill-secondary: rgba(118, 118, 128, 0.10);
+    --mac-fill-tertiary: rgba(118, 118, 128, 0.06);
+
+    /* Text Hierarchy (Light Mode) */
+    --mac-text-primary: #1D1D1F;
+    --mac-text-secondary: #515154;
+    --mac-text-tertiary: #86868B;
+    --mac-text-quaternary: #AEAEB2;
+
+    /* System Accents (Colors.pdf - Light Mode) */
+    --mac-blue: #007AFF;
+    --mac-blue-soft: rgba(0, 122, 255, 0.12);
+    --mac-indigo: #5856D6;
+    --mac-indigo-soft: rgba(88, 86, 214, 0.12);
+    --mac-green: #28A745;
+    --mac-green-soft: rgba(52, 199, 89, 0.14);
+    --mac-orange: #D97706;
+    --mac-orange-soft: rgba(255, 149, 0, 0.14);
+    --mac-red: #D92D20;
+    --mac-red-soft: rgba(255, 59, 48, 0.12);
+    --mac-purple: #AF52DE;
+    --mac-teal: #0D9488;
+
+    /* Radii & Shadows */
+    --radius-window: 20px;
+    --radius-card: 16px;
+    --radius-control: 10px;
+    --radius-pill: 9999px;
+    --shadow-glass: 0 2px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02);
+    --shadow-segment: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+
+    /* Typography */
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: #18181B;
+    background-color: #F7F7F8;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   HeroUI Pro Sidebar Shell + Main Workspace (Light Mode)
+   ========================================================================== */
+.mac-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: #F7F7F8;
+}
+
+.hui-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 244px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: #F5F5F7;
+    border-right: 1px solid #E4E4E7;
+    padding: 16px 12px 14px 12px;
+    overflow-y: auto;
+    z-index: 40;
+}
+
+.mac-shell.sidebar-collapsed .hui-sidebar {
+    display: none;
+}
+
+.hui-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.32);
+    z-index: 35;
+}
+
+.hui-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 8px 18px 8px;
+    text-decoration: none;
+}
+
+.hui-brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #006FEE;
+    color: #FFFFFF;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.hui-brand-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #18181B;
+    line-height: 1.2;
+}
+
+.hui-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hui-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 450;
+    color: #18181B;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+}
+
+.hui-nav-item:hover {
+    background: #ECECF0;
+}
+
+.hui-nav-item.active {
+    background: #E8E8EC;
+    color: #18181B;
+    font-weight: 500;
+}
+
+.hui-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.hui-nav-item .hgi {
+    font-size: 17px;
+    width: 18px;
+    height: 18px;
+    color: #52525B;
+    flex-shrink: 0;
+}
+
+.hui-nav-item.active .hgi {
+    color: #18181B;
+}
+
+.hui-chevron {
+    font-size: 14px !important;
+    width: 14px !important;
+    height: 14px !important;
+    color: #71717A !important;
+}
+
+.hui-pill-new {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    background: #DCFCE7;
+    color: #15803D;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.hui-pill-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 7px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: #E4E4E7;
+    color: #52525B;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.hui-sublist {
+    list-style: none;
+    margin: 2px 0 4px 20px;
+    padding: 2px 0 2px 10px;
+    border-left: 1px solid #E4E4E7;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hui-accordion[data-open="false"] .hui-sublist {
+    display: none;
+}
+
+.hui-accordion[data-open="false"] .hui-chevron-open,
+.hui-accordion[data-open="true"] .hui-chevron-closed {
+    display: none;
+}
+
+.hui-subitem-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 36px;
+    border-radius: 9999px;
+    padding-right: 5px;
+}
+
+.hui-subitem-row:hover,
+.hui-subitem-row.active,
+.hui-subitem-row.menu-open {
+    background: #E8E8EC;
+}
+
+.hui-subitem-link {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 13.5px;
+    font-weight: 450;
+    color: #18181B;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hui-subitem-row.active .hui-subitem-link {
+    font-weight: 500;
+}
+
+.hui-more-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    color: #52525B;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.hui-subitem-row:hover .hui-more-btn,
+.hui-subitem-row.menu-open .hui-more-btn,
+.hui-more-btn:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hui-more-btn:hover,
+.hui-subitem-row.menu-open .hui-more-btn {
+    background: rgba(0, 0, 0, 0.06);
+    color: #18181B;
+}
+
+.hui-more-btn .hgi {
+    font-size: 15px;
+}
+
+/* Floating Three-Dot Popover Menu (HeroUI Overlay) */
+.hui-popover {
+    position: fixed;
+    z-index: 1000;
+    min-width: 158px;
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09), 0 2px 6px rgba(0, 0, 0, 0.04);
+    display: none;
+}
+
+.hui-popover.open {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hui-popover-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 450;
+    color: #18181B;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+}
+
+.hui-popover-item:hover {
+    background: #F4F4F5;
+}
+
+.hui-popover-item .hgi {
+    font-size: 15px;
+    color: #52525B;
+}
+
+.hui-popover-item.danger {
+    color: #F31260;
+}
+
+.hui-popover-item.danger .hgi {
+    color: #F31260;
+}
+
+.hui-popover-item.danger:hover {
+    background: rgba(243, 18, 96, 0.08);
+}
+
+.hui-sidebar-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hui-info-card {
+    display: none;
+    margin: 0 4px 8px 4px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid #E4E4E7;
+    font-size: 12px;
+    color: #52525B;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.hui-info-card.open {
+    display: block;
+}
+
+.hgi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.mac-btn .hgi {
+    font-size: 15px;
+}
+
+.mac-btn-sm .hgi {
+    font-size: 14px;
+}
+
+.mac-btn-close .hgi {
+    font-size: 13px;
+}
+
+.mac-badge .hgi {
+    font-size: 12px;
+}
+
+.mac-search-pill .hgi {
+    font-size: 15px;
+    color: var(--mac-text-tertiary);
+    flex-shrink: 0;
+}
+
+.mac-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 12px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Main Pane & Clean HeroUI Top Bar
+   ========================================================================== */
+.mac-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #F7F7F8;
+}
+
+.hui-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    min-height: 54px;
+    padding: 10px 24px;
+    background: rgba(247, 247, 248, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #ECECF0;
+}
+
+.hui-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.hui-sidebar-toggle {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: #3F3F46;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.hui-sidebar-toggle:hover {
+    background: #E8E8EC;
+    color: #18181B;
+}
+
+.hui-sidebar-toggle .hgi {
+    font-size: 17px;
+}
+
+.hui-page-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.hui-page-heading .hgi {
+    font-size: 16px;
+    color: #52525B;
+    flex-shrink: 0;
+}
+
+.mac-toolbar-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #18181B;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.mac-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.hui-content {
+    padding: 20px 24px 32px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 1320px;
+    width: 100%;
+}
+
+.mac-search-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--mac-fill-secondary);
+    border: 1px solid var(--mac-border);
+    border-radius: var(--radius-pill);
+    padding: 0 12px;
+    height: 34px;
+    min-width: 240px;
+}
+
+.mac-search-pill input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--mac-text-primary);
+    width: 100%;
+}
+
+.mac-search-pill input::placeholder {
+    color: var(--mac-text-tertiary);
+}
+
+.mac-search-pill svg {
+    width: 14px;
+    height: 14px;
+    color: var(--mac-text-tertiary);
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Buttons, Segmented Controls & Pills (macOS 27 Controls)
+   ========================================================================== */
+.mac-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--mac-border);
+    background: var(--mac-surface);
+    color: var(--mac-text-primary);
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.mac-btn-sm {
+    height: 29px;
+    padding: 0 11px;
+    font-size: 12px;
+}
+
+.mac-btn-primary {
+    background: var(--mac-blue);
+    border-color: rgba(0, 102, 214, 0.4);
+    color: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(0, 122, 255, 0.28);
+}
+
+.mac-btn-soft {
+    background: var(--mac-blue-soft);
+    border-color: transparent;
+    color: var(--mac-blue);
+    box-shadow: none;
+}
+
+.mac-btn-danger {
+    background: var(--mac-red-soft);
+    border-color: transparent;
+    color: var(--mac-red);
+    box-shadow: none;
+}
+
+.mac-btn-success {
+    background: var(--mac-green-soft);
+    border-color: transparent;
+    color: var(--mac-green);
+    box-shadow: none;
+}
+
+.mac-btn-close {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--mac-border);
+    background: var(--mac-fill-tertiary);
+    color: var(--mac-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.mac-segmented {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: var(--radius-pill);
+    background: var(--mac-fill-secondary);
+    border: 1px solid var(--mac-separator);
+    gap: 2px;
+    flex-wrap: wrap;
+}
+
+.mac-segment {
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--mac-text-secondary);
+    white-space: nowrap;
+}
+
+.mac-segment.active {
+    background: var(--mac-surface);
+    color: var(--mac-text-primary);
+    font-weight: 600;
+    box-shadow: var(--shadow-segment);
+}
+
+/* ==========================================================================
+   Surfaces, Cards, Group Boxes & Form Controls
+   ========================================================================== */
+.mac-card {
+    background: var(--mac-surface);
+    border: 1px solid var(--mac-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.mac-card-padded {
+    padding: 18px 20px;
+}
+
+.mac-group-box {
+    background: var(--mac-surface);
+    border: 1px solid var(--mac-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.mac-group-header {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--mac-separator);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--mac-surface-secondary);
+}
+
+.mac-group-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.mac-form-row {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--mac-separator);
+}
+
+.mac-form-row:last-child {
+    border-bottom: none;
+}
+
+.mac-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mac-text-primary);
+    padding-top: 6px;
+}
+
+.mac-help {
+    display: block;
+    font-size: 11.5px;
+    color: var(--mac-text-tertiary);
+    margin-top: 3px;
+}
+
+.mac-input,
+.mac-select,
+.mac-textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--mac-text-primary);
+    background: var(--mac-surface);
+    border: 1px solid var(--mac-border-strong);
+    border-radius: var(--radius-control);
+    padding: 8px 11px;
+    outline: none;
+}
+
+.mac-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    height: 36px;
+    padding: 0 34px 0 13px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    background-color: var(--mac-surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%23515154' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px 12px;
+    border: 1px solid var(--mac-border);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+}
+
+.mac-filter-bar .mac-select {
+    height: 34px;
+    border-radius: var(--radius-pill);
+    background-color: var(--mac-fill-tertiary);
+    border-color: var(--mac-border);
+    box-shadow: none;
+}
+
+.mac-input:focus,
+.mac-select:focus,
+.mac-textarea:focus {
+    border-color: var(--mac-blue);
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
+}
+
+.mac-textarea {
+    min-height: 92px;
+    resize: vertical;
+}
+
+.mac-check-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mac-check-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--mac-border-strong);
+    background: var(--mac-surface-secondary);
+    font-size: 12.5px;
+    cursor: pointer;
+}
+
+.mac-check-pill input {
+    accent-color: var(--mac-blue);
+}
+
+/* ==========================================================================
+   Alerts / Notifications
+   ========================================================================== */
+.mac-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 13px;
+    border: 1px solid var(--mac-border);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.mac-alert-success {
+    background: #F0FDF4;
+    border-color: rgba(40, 167, 69, 0.25);
+    color: #166534;
+}
+
+.mac-alert-error {
+    background: #FEF2F2;
+    border-color: rgba(217, 45, 32, 0.24);
+    color: #991B1B;
+}
+
+.mac-alert-info {
+    background: #EFF6FF;
+    border-color: rgba(0, 122, 255, 0.24);
+    color: #1E40AF;
+}
+
+/* ==========================================================================
+   Badges, Metacritic & Tags
+   ========================================================================== */
+.mac-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: var(--mac-fill-secondary);
+    color: var(--mac-text-secondary);
+}
+
+.mac-badge-blue { background: var(--mac-blue-soft); color: var(--mac-blue); }
+.mac-badge-green { background: var(--mac-green-soft); color: var(--mac-green); }
+.mac-badge-orange { background: var(--mac-orange-soft); color: var(--mac-orange); }
+.mac-badge-red { background: var(--mac-red-soft); color: var(--mac-red); }
+.mac-badge-indigo { background: var(--mac-indigo-soft); color: var(--mac-indigo); }
+
+.mac-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mac-text-tertiary);
+    line-height: 1.2;
+}
+
+.mac-meta-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--mac-text-secondary);
+}
+
+.mac-metacritic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+}
+
+.mac-metacritic-green { background: #1F7A3E; color: #FFFFFF; }
+.mac-metacritic-orange { background: #C26D0A; color: #FFFFFF; }
+.mac-metacritic-red { background: #C42B1C; color: #FFFFFF; }
+.mac-metacritic-neutral { background: var(--mac-fill-secondary); color: var(--mac-text-secondary); }
+
+/* ==========================================================================
+   Catalog Grid, Featured Banner & Game Cards
+   ========================================================================== */
+.mac-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 1fr);
+    gap: 20px;
+    padding: 20px;
+    background: var(--mac-surface);
+    border: 1px solid var(--mac-border);
+    border-radius: var(--radius-window);
+    box-shadow: var(--shadow-card);
+    align-items: center;
+}
+
+.mac-hero-cover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid var(--mac-border);
+    background: var(--mac-canvas-subtle);
+}
+
+.mac-game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 14px;
+}
+
+.mac-game-card {
+    background: var(--mac-surface);
+    border: 1px solid var(--mac-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
+}
+
+.mac-game-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    background: var(--mac-canvas-subtle);
+    border-bottom: 1px solid var(--mac-separator);
+}
+
+.mac-game-body {
+    padding: 13px 14px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.mac-game-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.mac-game-meta {
+    font-size: 12px;
+    color: var(--mac-text-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.mac-game-actions {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--mac-separator);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   KPI Stats & Data Tables (Finder List Style)
+   ========================================================================== */
+.mac-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.mac-kpi-card {
+    background: var(--mac-surface);
+    border: 1px solid var(--mac-border);
+    border-radius: var(--radius-card);
+    padding: 15px 16px;
+    box-shadow: var(--shadow-card);
+}
+
+.mac-kpi-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mac-text-tertiary);
+    margin-bottom: 6px;
+}
+
+.mac-kpi-value {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+.mac-kpi-sub {
+    font-size: 11.5px;
+    color: var(--mac-text-secondary);
+    margin-top: 6px;
+}
+
+.mac-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.mac-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.mac-table th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--mac-text-tertiary);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--mac-border);
+    background: var(--mac-surface-secondary);
+    white-space: nowrap;
+}
+
+.mac-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--mac-separator);
+    vertical-align: middle;
+}
+
+.mac-table tr:last-child td {
+    border-bottom: none;
+}
+
+.mac-two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+}
+
+.mac-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: var(--mac-surface);
+    border: 1px solid var(--mac-border);
+    border-radius: var(--radius-card);
+}
+
+.mac-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--mac-surface);
+    border: 1px solid var(--mac-border);
+    border-radius: var(--radius-card);
+    font-size: 12.5px;
+    color: var(--mac-text-secondary);
+}
+
+/* Auth Centered Window */
+.mac-auth-wrap {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.mac-auth-window {
+    width: 100%;
+    max-width: 440px;
+    background: var(--mac-glass-sidebar);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid var(--mac-border);
+    border-radius: var(--radius-window);
+    box-shadow: var(--shadow-glass), var(--mac-specular);
+    padding: 22px 24px 24px 24px;
+}
+
+/* ==========================================================================
+   Fractional Star Rating Component & Interactive Picker
+   ========================================================================== */
+.mac-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.mac-stars-sm {
+    gap: 5px;
+}
+
+.mac-stars-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5px;
+}
+
+.mac-star-slot {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.mac-star-base {
+    display: block;
+    fill: #E2E4E9;
+}
+
+.mac-star-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    overflow: hidden;
+    display: block;
+}
+
+.mac-star-fill svg {
+    display: block;
+    fill: #F59E0B;
+}
+
+.mac-star-value {
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--mac-text-secondary);
+}
+
+.mac-stars-sm .mac-star-value {
+    font-size: 12px;
+}
+
+.mac-stars-lg .mac-star-value {
+    font-size: 15px;
+}
+
+/* Interactive 1-5 Star Picker (Review Form) */
+.mac-star-picker {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 3px;
+}
+
+.mac-star-picker input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mac-star-picker label {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+}
+
+.mac-star-picker label svg {
+    display: block;
+    fill: #E2E4E9;
+}
+
+.mac-star-picker input:checked ~ label svg {
+    fill: #F59E0B;
+}
+
+/* Responsive Sheet Sidebar on Mobile */
+@media (max-width: 980px) {
+    .hui-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 260px;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14);
+        display: none;
+    }
+    .mac-shell.mobile-sidebar-open .hui-sidebar {
+        display: flex;
+    }
+    .mac-shell.mobile-sidebar-open .hui-sidebar-backdrop {
+        display: block;
+    }
+    .hui-topbar {
+        padding: 10px 16px;
+    }
+    .hui-content {
+        padding: 16px;
+    }
+    .mac-hero,
+    .mac-two-col {
+        grid-template-columns: 1fr;
+    }
+    .mac-form-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+}

@@ -1,0 +1,145 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Game;
+use App\Models\Genre;
+use App\Models\Platform;
+use App\Services\RawgApiService;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class CatalogController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $search = trim((string) $request->query('q', ''));
+        $genreSlug = trim((string) $request->query('genre', ''));
+        $platformSlug = trim((string) $request->query('platform', ''));
+        $sort = (string) $request->query('sort', 'featured');
+
+        $query = Game::query()
+            ->where('is_published', true)
+            ->with(['genres', 'platforms'])
+            ->withCount(['wishlists', 'reviews']);
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('developer', 'like', "%{$search}%")
+                    ->orWhere('publisher', 'like', "%{$search}%")
+                    ->orWhere('summary', 'like', "%{$search}%");
+            });
+        }
+
+        if ($genreSlug !== '') {
+            $query->whereHas('genres', fn ($q) => $q->where('slug', $genreSlug));
+        }
+
+        if ($platformSlug !== '') {
+            $query->whereHas('platforms', fn ($q) => $q->where('slug', $platformSlug));
+        }
+
+        match ($sort) {
+            'metacritic' => $query->orderByDesc('metacritic')->orderByDesc('rating'),
+            'rating' => $query->orderByDesc('rating')->orderByDesc('metacritic'),
+            'latest' => $query->orderByDesc('release_date'),
+            'popular' => $query->orderByDesc('wishlists_count')->orderByDesc('rating'),
+            default => $query->orderByDesc('is_featured')->orderByDesc('metacritic')->orderByDesc('created_at'),
+        };
+
+        $games = $query->paginate(12)->withQueryString();
+        $featuredGame = ($search === '' && $genreSlug === '' && $platformSlug === '')
+            ? Game::query()->where('is_published', true)->where('is_featured', true)->with(['genres', 'platforms'])->orderByDesc('metacritic')->first()
+            : null;
+
+        $genres = Genre::query()->withCount('games')->orderBy('name')->get();
+        $platforms = Platform::query()->withCount('games')->orderBy('name')->get();
+
+        $userWishlistIds = $request->user()
+            ? $request->user()->wishlists()->pluck('game_id')->all()
+            : [];
+
+        return view('catalog.index', compact(
+            'games',
+            'featuredGame',
+            'genres',
+            'platforms',
+            'userWishlistIds',
+            'search',
+            'genreSlug',
+            'platformSlug',
+            'sort',
+        ));
+    }
+
+    public function show(Request $request, Game $game): View
+    {
+        if (! $game->is_published && (! $request->user() || ! $request->user()->isAdmin())) {
+            abort(404);
+        }
+
+        $game->load([
+            'genres',
+            'platforms',
+            'reviews' => fn ($q) => $q->where('is_approved', true)->with('user')->latest(),
+        ])->loadCount('wishlists');
+
+        $wishlistItem = $request->user()
+            ? $request->user()->wishlists()->where('game_id', $game->id)->first()
+            : null;
+
+        $userReview = $request->user()
+            ? $request->user()->reviews()->where('game_id', $game->id)->first()
+            : null;
+
+        $relatedGames = Game::query()
+            ->where('is_published', true)
+            ->where('id', '!=', $game->id)
+            ->whereHas('genres', fn ($q) => $q->whereIn('genres.id', $game->genres->pluck('id')))
+            ->with(['genres'])
+            ->limit(4)
+            ->get();
+
+        return view('catalog.show', compact('game', 'wishlistItem', 'userReview', 'relatedGames'));
+    }
+
+    public function exploreRawg(Request $request, RawgApiService $rawg): View
+    {
+        $search = trim((string) $request->query('q', ''));
+        $genre = trim((string) $request->query('genre', ''));
+        $ordering = (string) $request->query('ordering', '-metacritic');
+        $page = max(1, (int) $request->query('page', 1));
+
+        $response = $rawg->searchGames([
+            'search' => $search,
+            'genres' => $genre,
+            'ordering' => $ordering,
+            'page' => $page,
+            'page_size' => 12,
+        ]);
+
+        $localByRawgId = Game::query()
+            ->whereNotNull('rawg_id')
+            ->pluck('slug', 'rawg_id')
+            ->all();
+
+        $genres = Genre::query()->orderBy('name')->get();
+
+        return view('catalog.explore-rawg', [
+            'results' => $response['results'],
+            'mode' => $response['mode'],
+            'totalCount' => $response['count'],
+            'hasNext' => ! empty($response['next']),
+            'hasPrev' => ! empty($response['previous']) && $page > 1,
+            'errorMessage' => $response['error'],
+            'hasApiKey' => $rawg->hasApiKey(),
+            'localByRawgId' => $localByRawgId,
+            'genres' => $genres,
+            'search' => $search,
+            'genre' => $genre,
+            'ordering' => $ordering,
+            'page' => $page,
+        ]);
+    }
+}

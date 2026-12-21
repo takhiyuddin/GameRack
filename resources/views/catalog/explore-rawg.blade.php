@@ -1,0 +1,171 @@
+@extends('layouts.app')
+
+@section('title', 'Eksplorasi RAWG API')
+@section('page_title', 'Eksplorasi RAWG Video Games API')
+@section('page_subtitle', 'Integrasi pihak ketiga langsung ke katalog global RAWG (api.rawg.io)')
+
+@section('toolbar_actions')
+    <form action="{{ route('catalog.rawg') }}" method="GET" class="mac-search-pill">
+        <i class="hgi hgi-stroke hgi-search-01" aria-hidden="true"></i>
+        <input type="text" name="q" value="{{ $search }}" placeholder="Cari game di RAWG API...">
+        <input type="hidden" name="ordering" value="{{ $ordering }}">
+    </form>
+    @if(auth()->check() && auth()->user()->isAdmin())
+        <a href="{{ route('admin.settings.index') }}" class="mac-btn">
+            <i class="hgi hgi-stroke hgi-key-01" aria-hidden="true"></i>
+            <span>Atur API Key</span>
+        </a>
+    @endif
+@endsection
+
+@section('content')
+    @if($mode === 'preview')
+        <div class="mac-alert mac-alert-info">
+            <div>
+                <strong>Mode Pratinjau RAWG API Aktif:</strong> RAWG API Key belum dikonfigurasi.
+                @if(auth()->check() && auth()->user()->isAdmin())
+                    Masukkan API Key gratis dari <code>rawg.io/apidocs</code> di menu <strong>Pengaturan API</strong> untuk pencarian live ratusan ribu game.
+                @else
+                    Administrator dapat mengaktifkan pencarian live dengan memasukkan RAWG API Key di Panel Admin.
+                @endif
+            </div>
+            @if(auth()->check() && auth()->user()->isAdmin())
+                <a href="{{ route('admin.settings.index') }}" class="mac-btn mac-btn-sm mac-btn-primary">
+                    <i class="hgi hgi-stroke hgi-settings-01" aria-hidden="true"></i>
+                    <span>Konfigurasi Key</span>
+                </a>
+            @endif
+        </div>
+    @elseif($mode === 'live')
+        <div class="mac-alert mac-alert-success">
+            <span style="display:inline-flex; align-items:center; gap:8px;">
+                <i class="hgi hgi-stroke hgi-checkmark-circle-02" style="font-size:16px;" aria-hidden="true"></i>
+                <span><strong>Terhubung Live ke RAWG API</strong> &mdash; Menampilkan {{ number_format($totalCount, 0, ',', '.') }} hasil yang cocok dari server RAWG.</span>
+            </span>
+        </div>
+    @endif
+
+    @if($errorMessage)
+        <div class="mac-alert mac-alert-error">
+            <span>{{ $errorMessage }}</span>
+        </div>
+    @endif
+
+    <section class="mac-filter-bar">
+        <form action="{{ route('catalog.rawg') }}" method="GET" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="text" name="q" value="{{ $search }}" class="mac-input" style="width:220px;" placeholder="Kata kunci (mis. Zelda, GTA)">
+            <select name="genre" class="mac-select" style="width:auto;">
+                <option value="">Semua Genre</option>
+                @foreach($genres as $g)
+                    <option value="{{ $g->slug }}" {{ $genre === $g->slug ? 'selected' : '' }}>{{ $g->name }}</option>
+                @endforeach
+            </select>
+            <select name="ordering" class="mac-select" style="width:auto;">
+                <option value="-metacritic" {{ $ordering === '-metacritic' ? 'selected' : '' }}>Metacritic Tertinggi</option>
+                <option value="-added" {{ $ordering === '-added' ? 'selected' : '' }}>Paling Populer</option>
+                <option value="-rating" {{ $ordering === '-rating' ? 'selected' : '' }}>Rating Tertinggi</option>
+                <option value="-released" {{ $ordering === '-released' ? 'selected' : '' }}>Rilis Terbaru</option>
+            </select>
+            <button type="submit" class="mac-btn mac-btn-primary">
+                <i class="hgi hgi-stroke hgi-search-01" aria-hidden="true"></i>
+                <span>Cari di RAWG</span>
+            </button>
+        </form>
+        <span class="mac-badge mac-badge-indigo">
+            <i class="hgi hgi-stroke hgi-globe-02" aria-hidden="true"></i>
+            <span>GET /api/games</span>
+        </span>
+    </section>
+
+    <section class="mac-game-grid">
+        @forelse($results as $item)
+            @php
+                $rawgId = (int) ($item['id'] ?? 0);
+                $localSlug = $localByRawgId[$rawgId] ?? null;
+                $meta = $item['metacritic'] ?? null;
+                $metaTone = $meta === null ? 'neutral' : ($meta >= 80 ? 'green' : ($meta >= 60 ? 'orange' : 'red'));
+            @endphp
+            <article class="mac-game-card">
+                <img src="{{ $item['background_image'] ?? '/images/covers/default-cover.svg' }}" alt="{{ $item['name'] ?? 'Game' }}" class="mac-game-thumb" onerror="this.src='/images/covers/default-cover.svg'">
+                <div class="mac-game-body">
+                    <div class="mac-game-meta">
+                        <span>Rilis: {{ $item['released'] ?? 'TBA' }}</span>
+                        @if($meta)
+                            <span class="mac-metacritic mac-metacritic-{{ $metaTone }}">{{ $meta }}</span>
+                        @endif
+                    </div>
+
+                    <h3 class="mac-game-title">{{ $item['name'] ?? 'Untitled' }}</h3>
+
+                    <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                        @foreach(array_slice($item['genres'] ?? [], 0, 3) as $g)
+                            <span class="mac-badge">{{ $g['name'] ?? '' }}</span>
+                        @endforeach
+                        @if($localSlug)
+                            <span class="mac-badge mac-badge-green">
+                                <i class="hgi hgi-stroke hgi-checkmark-circle-02" aria-hidden="true"></i>
+                                <span>Di Katalog Lokal</span>
+                            </span>
+                        @endif
+                    </div>
+
+                    <div style="padding-top:2px;">
+                        <x-star-rating :rating="(float) ($item['rating'] ?? 0)" size="sm" :decimals="1" />
+                    </div>
+
+                    <div class="mac-game-actions">
+                        @if($localSlug)
+                            <a href="{{ route('catalog.show', $localSlug) }}" class="mac-btn mac-btn-sm" style="flex:1;">
+                                <i class="hgi hgi-stroke hgi-view" aria-hidden="true"></i>
+                                <span>Buka</span>
+                            </a>
+                        @endif
+
+                        @if(auth()->check() && auth()->user()->isAdmin())
+                            <form action="{{ route('admin.games.import-rawg') }}" method="POST" style="flex:1;">
+                                @csrf
+                                <input type="hidden" name="rawg_id" value="{{ $rawgId }}">
+                                <button type="submit" class="mac-btn mac-btn-sm mac-btn-primary" style="width:100%;">
+                                    <i class="hgi hgi-stroke {{ $localSlug ? 'hgi-refresh' : 'hgi-cloud-download' }}" aria-hidden="true"></i>
+                                    <span>{{ $localSlug ? 'Sinkron' : 'Impor Admin' }}</span>
+                                </button>
+                            </form>
+                        @elseif(auth()->check())
+                            <form action="{{ route('wishlist.store-rawg') }}" method="POST" style="flex:1;">
+                                @csrf
+                                <input type="hidden" name="rawg_id" value="{{ $rawgId }}">
+                                <button type="submit" class="mac-btn mac-btn-sm mac-btn-soft" style="width:100%;">
+                                    <i class="hgi hgi-stroke hgi-bookmark-add-02" aria-hidden="true"></i>
+                                    <span>Wishlist</span>
+                                </button>
+                            </form>
+                        @else
+                            <a href="{{ route('login') }}" class="mac-btn mac-btn-sm mac-btn-soft" style="flex:1;">
+                                <i class="hgi hgi-stroke hgi-login-01" aria-hidden="true"></i>
+                                <span>Masuk</span>
+                            </a>
+                        @endif
+                    </div>
+                </div>
+            </article>
+        @empty
+            <div class="mac-card mac-card-padded" style="grid-column:1/-1; text-align:center;">
+                Tidak ada hasil dari RAWG API untuk pencarian ini.
+            </div>
+        @endforelse
+    </section>
+
+    @if($mode === 'live' && ($hasPrev || $hasNext))
+        <div class="mac-pagination">
+            <span>Halaman {{ $page }}</span>
+            <div style="display:flex; gap:6px;">
+                @if($hasPrev)
+                    <a href="{{ route('catalog.rawg', ['q' => $search, 'genre' => $genre, 'ordering' => $ordering, 'page' => $page - 1]) }}" class="mac-btn mac-btn-sm">Sebelumnya</a>
+                @endif
+                @if($hasNext)
+                    <a href="{{ route('catalog.rawg', ['q' => $search, 'genre' => $genre, 'ordering' => $ordering, 'page' => $page + 1]) }}" class="mac-btn mac-btn-sm">Berikutnya</a>
+                @endif
+            </div>
+        </div>
+    @endif
+@endsection
