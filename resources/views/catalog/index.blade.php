@@ -22,7 +22,7 @@
     @if($featuredGame)
         <section class="mac-hero">
             <div>
-                <div class="mac-eyebrow" style="margin-bottom:6px;">Pilihan Utama</div>
+                <div class="mac-eyebrow" style="margin-bottom:6px;">{{ $isGuest2026View ? 'Populer 2026' : 'Pilihan Utama' }}</div>
                 <h2 style="font-size:26px; font-weight:700; letter-spacing:-0.03em; margin:0 0 8px 0;">
                     {{ $featuredGame->title }}
                 </h2>
@@ -128,6 +128,19 @@
             @endforeach
         </div>
     </section>
+
+    @if($isGuest2026View)
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:2px 2px 0 2px;">
+            <div>
+                <h2 style="font-size:17px; font-weight:700; letter-spacing:-0.015em; margin:0;">Game Populer 2026</h2>
+                <p style="font-size:12.5px; color:var(--mac-text-tertiary); margin:2px 0 0 0;">Daftar rilis terpopuler tahun 2026 dari RAWG API &middot; Masuk atau daftar untuk melihat katalog lengkap &amp; Wishlist</p>
+            </div>
+            <div style="display:flex; gap:6px;">
+                <a href="{{ route('login') }}" class="mac-btn mac-btn-sm mac-btn-primary">Masuk</a>
+                <a href="{{ route('register') }}" class="mac-btn mac-btn-sm">Daftar</a>
+            </div>
+        </div>
+    @endif
 
     {{-- Game Grid --}}
     @if($games->isEmpty())

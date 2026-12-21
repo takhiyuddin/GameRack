@@ -11,15 +11,26 @@ use Illuminate\View\View;
 
 class CatalogController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, RawgApiService $rawg): View
     {
         $search = trim((string) $request->query('q', ''));
         $genreSlug = trim((string) $request->query('genre', ''));
         $platformSlug = trim((string) $request->query('platform', ''));
         $sort = (string) $request->query('sort', 'featured');
 
+        $isGuest = ! $request->user();
+        $isGuest2026View = false;
+
+        if ($isGuest) {
+            if (Game::query()->where('is_published', true)->whereYear('release_date', 2026)->count() < 6 && $rawg->hasApiKey()) {
+                $rawg->syncPopularGamesForYear(2026, 12);
+            }
+            $isGuest2026View = Game::query()->where('is_published', true)->whereYear('release_date', 2026)->exists();
+        }
+
         $query = Game::query()
             ->where('is_published', true)
+            ->when($isGuest2026View, fn ($q) => $q->whereYear('release_date', 2026))
             ->with(['genres', 'platforms'])
             ->withCount(['wishlists', 'reviews']);
 
@@ -43,14 +54,23 @@ class CatalogController extends Controller
         match ($sort) {
             'metacritic' => $query->orderByDesc('metacritic')->orderByDesc('rating'),
             'rating' => $query->orderByDesc('rating')->orderByDesc('metacritic'),
-            'latest' => $query->orderByDesc('release_date'),
+            'latest', 'newest' => $query->orderByDesc('release_date'),
             'popular' => $query->orderByDesc('wishlists_count')->orderByDesc('rating'),
-            default => $query->orderByDesc('is_featured')->orderByDesc('metacritic')->orderByDesc('created_at'),
+            default => $isGuest2026View
+                ? $query->orderByDesc('is_featured')->orderByDesc('rating')->orderByDesc('metacritic')->orderByDesc('release_date')
+                : $query->orderByDesc('is_featured')->orderByDesc('metacritic')->orderByDesc('created_at'),
         };
 
         $games = $query->paginate(12)->withQueryString();
         $featuredGame = ($search === '' && $genreSlug === '' && $platformSlug === '')
-            ? Game::query()->where('is_published', true)->where('is_featured', true)->with(['genres', 'platforms'])->orderByDesc('metacritic')->first()
+            ? Game::query()
+                ->where('is_published', true)
+                ->when($isGuest2026View, fn ($q) => $q->whereYear('release_date', 2026))
+                ->with(['genres', 'platforms'])
+                ->orderByDesc('is_featured')
+                ->orderByDesc('metacritic')
+                ->orderByDesc('rating')
+                ->first()
             : null;
 
         $genres = Genre::query()->withCount('games')->orderBy('name')->get();
@@ -70,14 +90,18 @@ class CatalogController extends Controller
             'genreSlug',
             'platformSlug',
             'sort',
+            'isGuest2026View',
         ));
     }
 
-    public function show(Request $request, Game $game): View
+    public function show(Request $request, Game $game, RawgApiService $rawg): View
     {
         if (! $game->is_published && (! $request->user() || ! $request->user()->isAdmin())) {
             abort(404);
         }
+
+        $rawg->enrichGameIfNeeded($game);
+        $game->refresh();
 
         $game->load([
             'genres',

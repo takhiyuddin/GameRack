@@ -11,12 +11,7 @@
 <body>
 <div class="mac-auth-wrap">
     <div class="mac-auth-window">
-        <div class="mac-window-chrome">
-            <div class="mac-traffic-lights" aria-hidden="true">
-                <span class="mac-dot mac-dot-red"></span>
-                <span class="mac-dot mac-dot-yellow"></span>
-                <span class="mac-dot mac-dot-green"></span>
-            </div>
+        <div style="display:flex; align-items:center; justify-content:flex-start; margin-bottom:14px;">
             <a href="{{ route('catalog.index') }}" class="mac-btn mac-btn-sm">
                 <i class="hgi hgi-stroke hgi-arrow-left-02" aria-hidden="true"></i>
                 <span>Katalog</span>

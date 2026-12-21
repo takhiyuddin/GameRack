@@ -286,6 +286,170 @@ class RawgApiService
         return $game->load(['genres', 'platforms']);
     }
 
+    public function syncPopularGamesForYear(int $year = 2026, int $limit = 12): int
+    {
+        $key = $this->getApiKey();
+        if (! $key) {
+            return 0;
+        }
+
+        $cacheKey = "rawg_popular_year_synced_{$year}";
+        if (Cache::has($cacheKey) && Game::query()->where('is_published', true)->whereYear('release_date', $year)->count() >= 6) {
+            return 0;
+        }
+
+        try {
+            $response = Http::timeout(12)->get("{$this->baseUrl}/games", [
+                'key' => $key,
+                'dates' => "{$year}-01-01,{$year}-12-31",
+                'ordering' => '-added',
+                'page_size' => min(20, max(12, $limit)),
+            ]);
+
+            if (! $response->successful()) {
+                return 0;
+            }
+
+            $results = $response->json('results', []);
+            if (! is_array($results) || $results === []) {
+                return 0;
+            }
+
+            $imported = 0;
+            $palette = ['#007AFF', '#5856D6', '#34C759', '#FF9500', '#FF2D55', '#AF52DE', '#00C7BE'];
+
+            foreach ($results as $item) {
+                if ($imported >= $limit) {
+                    break;
+                }
+                if (empty($item['id']) || empty($item['name']) || empty($item['background_image'])) {
+                    continue;
+                }
+
+                $rawgId = (int) $item['id'];
+                $title = (string) $item['name'];
+                $existing = Game::query()->where('rawg_id', $rawgId)->first();
+                $slug = $existing?->slug ?? $this->uniqueGameSlug(Str::slug((string) ($item['slug'] ?? $title)));
+
+                $genreNames = collect($item['genres'] ?? [])->pluck('name')->filter()->implode(', ');
+                $platformNames = collect($item['platforms'] ?? [])->map(fn ($p) => $p['platform']['name'] ?? null)->filter()->take(3)->implode(', ');
+                $released = ! empty($item['released']) ? (string) $item['released'] : "{$year}-01-01";
+
+                $autoSummary = "Rilis populer {$year}"
+                    .($genreNames !== '' ? " bergenre {$genreNames}" : '')
+                    .($platformNames !== '' ? " untuk {$platformNames}" : '')
+                    .'. Disinkronkan langsung dari RAWG Video Games Database.';
+
+                $game = Game::query()->updateOrCreate(
+                    ['rawg_id' => $rawgId],
+                    [
+                        'title' => $title,
+                        'slug' => $slug,
+                        'summary' => $existing?->summary ?: $autoSummary,
+                        'description' => $existing?->description ?: $autoSummary,
+                        'cover_image' => (string) $item['background_image'],
+                        'release_date' => $released,
+                        'metacritic' => isset($item['metacritic']) ? (int) $item['metacritic'] : $existing?->metacritic,
+                        'rating' => (float) ($item['rating'] ?? $existing?->rating ?? 0),
+                        'playtime' => (int) ($item['playtime'] ?? $existing?->playtime ?? 0),
+                        'esrb_rating' => $item['esrb_rating']['name'] ?? $existing?->esrb_rating,
+                        'screenshots' => ! empty($item['short_screenshots'])
+                            ? collect($item['short_screenshots'])->pluck('image')->filter()->values()->all()
+                            : ($existing?->screenshots ?? []),
+                        'is_featured' => $existing?->is_featured ?? ($imported === 0),
+                        'is_published' => true,
+                        'source' => 'rawg',
+                    ],
+                );
+
+                $genreIds = [];
+                foreach (($item['genres'] ?? []) as $index => $g) {
+                    if (empty($g['name'])) {
+                        continue;
+                    }
+                    $genreSlug = Str::slug((string) ($g['slug'] ?? $g['name']));
+                    $genre = Genre::query()->firstOrCreate(
+                        ['slug' => $genreSlug],
+                        [
+                            'rawg_id' => $g['id'] ?? null,
+                            'name' => $g['name'],
+                            'color' => $palette[$index % count($palette)],
+                        ],
+                    );
+                    $genreIds[] = $genre->id;
+                }
+                if ($genreIds !== []) {
+                    $game->genres()->sync($genreIds);
+                }
+
+                $platformIds = [];
+                foreach (($item['platforms'] ?? []) as $pWrap) {
+                    $p = $pWrap['platform'] ?? $pWrap;
+                    if (empty($p['name'])) {
+                        continue;
+                    }
+                    $platformSlug = Str::slug((string) ($p['slug'] ?? $p['name']));
+                    $platform = Platform::query()->firstOrCreate(
+                        ['slug' => $platformSlug],
+                        [
+                            'rawg_id' => $p['id'] ?? null,
+                            'name' => $p['name'],
+                        ],
+                    );
+                    $platformIds[] = $platform->id;
+                }
+                if ($platformIds !== []) {
+                    $game->platforms()->sync($platformIds);
+                }
+
+                $imported++;
+            }
+
+            if ($imported > 0) {
+                Cache::put($cacheKey, true, now()->addHours(12));
+                ApiSyncLog::create([
+                    'user_id' => null,
+                    'endpoint' => '/games',
+                    'query' => "popular-{$year}",
+                    'imported_count' => $imported,
+                    'status' => 'success',
+                    'message' => "Sinkronisasi otomatis {$imported} game populer tahun {$year} dari RAWG API.",
+                ]);
+            }
+
+            return $imported;
+        } catch (Throwable) {
+            return 0;
+        }
+    }
+
+    public function enrichGameIfNeeded(Game $game): void
+    {
+        if (! $game->rawg_id || $game->developer || ! $this->hasApiKey()) {
+            return;
+        }
+
+        $detail = $this->getGameDetail((int) $game->rawg_id);
+        if (! $detail) {
+            return;
+        }
+
+        $descriptionRaw = (string) ($detail['description_raw'] ?? strip_tags((string) ($detail['description'] ?? '')));
+        $summary = Str::limit(preg_replace('/\s+/', ' ', trim($descriptionRaw)), 280);
+        $developer = collect($detail['developers'] ?? [])->pluck('name')->implode(', ') ?: null;
+        $publisher = collect($detail['publishers'] ?? [])->pluck('name')->implode(', ') ?: null;
+
+        $game->update([
+            'summary' => $summary ?: $game->summary,
+            'description' => $descriptionRaw ?: $game->description,
+            'developer' => $developer ?: $game->developer,
+            'publisher' => $publisher ?: $game->publisher,
+            'esrb_rating' => $detail['esrb_rating']['name'] ?? $game->esrb_rating,
+            'website_url' => $detail['website'] ?? $game->website_url,
+            'metacritic' => isset($detail['metacritic']) ? (int) $detail['metacritic'] : $game->metacritic,
+        ]);
+    }
+
     private function uniqueGameSlug(string $base): string
     {
         $slug = $base !== '' ? $base : 'game';

@@ -259,6 +259,7 @@
                 <button type="button" class="hui-sidebar-toggle" id="sidebar-toggle-btn" title="Tampilkan / Sembunyikan Sidebar" aria-label="Toggle Sidebar">
                     <i class="hgi hgi-stroke hgi-sidebar-left" aria-hidden="true"></i>
                 </button>
+                @yield('topbar_left_action')
                 <div class="hui-page-heading">
                     <i class="hgi hgi-stroke {{ $pageIcon }}" aria-hidden="true"></i>
                     <h1 class="mac-toolbar-title">@yield('page_title', 'Katalog Game')</h1>

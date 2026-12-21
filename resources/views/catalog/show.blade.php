@@ -5,10 +5,6 @@
 @section('page_subtitle', ($game->developer ?: 'Studio') . ' • Rilis ' . ($game->release_date ? $game->release_date->format('d M Y') : 'TBA'))
 
 @section('toolbar_actions')
-    <a href="{{ route('catalog.index') }}" class="mac-btn">
-        <i class="hgi hgi-stroke hgi-arrow-left-02" aria-hidden="true"></i>
-        <span>Katalog</span>
-    </a>
     @if(auth()->check() && auth()->user()->isAdmin())
         <a href="{{ route('admin.games.edit', $game) }}" class="mac-btn mac-btn-soft">
             <i class="hgi hgi-stroke hgi-pencil-edit-02" aria-hidden="true"></i>
@@ -18,6 +14,13 @@
 @endsection
 
 @section('content')
+    <div style="display:flex; justify-content:flex-start;">
+        <a href="{{ route('catalog.index') }}" class="mac-btn mac-btn-sm">
+            <i class="hgi hgi-stroke hgi-arrow-left-02" aria-hidden="true"></i>
+            <span>Katalog</span>
+        </a>
+    </div>
+
     <section class="mac-two-col">
         {{-- Left Column: Cover, Description, Reviews --}}
         <div style="display:flex; flex-direction:column; gap:14px;">
