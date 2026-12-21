@@ -5,9 +5,13 @@
 @section('page_subtitle', 'Integrasi pihak ketiga langsung ke katalog global RAWG (api.rawg.io)')
 
 @section('toolbar_actions')
+    <button type="button" class="mac-search-icon-btn" id="mobile-search-toggle" aria-label="Cari game di RAWG" aria-expanded="{{ $search ? 'true' : 'false' }}">
+        <i class="hgi hgi-stroke hgi-search-01" aria-hidden="true"></i>
+    </button>
     <form action="{{ route('catalog.rawg') }}" method="GET" class="mac-search-pill">
         <i class="hgi hgi-stroke hgi-search-01" aria-hidden="true"></i>
-        <input type="text" name="q" value="{{ $search }}" placeholder="Cari game di RAWG API...">
+        <input type="text" name="q" value="{{ $search }}" placeholder="Cari game di RAWG API (mis. Zelda, GTA)...">
+        @if($genre)<input type="hidden" name="genre" value="{{ $genre }}">@endif
         <input type="hidden" name="ordering" value="{{ $ordering }}">
     </form>
     @if(auth()->check() && auth()->user()->isAdmin())
@@ -52,24 +56,26 @@
     @endif
 
     <section class="mac-filter-bar" data-aos="fade-up" data-aos-duration="420">
-        <form action="{{ route('catalog.rawg') }}" method="GET" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <input type="text" name="q" value="{{ $search }}" class="mac-input" style="width:220px;" placeholder="Kata kunci (mis. Zelda, GTA)">
-            <select name="genre" class="mac-select" style="width:auto;">
+        <form action="{{ route('catalog.rawg') }}" method="GET" class="mac-filter-form">
+            @if($search)<input type="hidden" name="q" value="{{ $search }}">@endif
+            <select name="genre" class="mac-select mac-filter-select" onchange="this.form.submit()">
                 <option value="">Semua Genre</option>
                 @foreach($genres as $g)
                     <option value="{{ $g->slug }}" {{ $genre === $g->slug ? 'selected' : '' }}>{{ $g->name }}</option>
                 @endforeach
             </select>
-            <select name="ordering" class="mac-select" style="width:auto;">
+            <select name="ordering" class="mac-select mac-filter-select" onchange="this.form.submit()">
                 <option value="-metacritic" {{ $ordering === '-metacritic' ? 'selected' : '' }}>Metacritic Tertinggi</option>
                 <option value="-added" {{ $ordering === '-added' ? 'selected' : '' }}>Paling Populer</option>
                 <option value="-rating" {{ $ordering === '-rating' ? 'selected' : '' }}>Rating Tertinggi</option>
                 <option value="-released" {{ $ordering === '-released' ? 'selected' : '' }}>Rilis Terbaru</option>
             </select>
-            <button type="submit" class="mac-btn mac-btn-primary">
-                <i class="hgi hgi-stroke hgi-search-01" aria-hidden="true"></i>
-                <span>Cari di RAWG</span>
-            </button>
+            @if($search || $genre || $ordering !== '-metacritic')
+                <a href="{{ route('catalog.rawg') }}" class="mac-btn mac-btn-sm">
+                    <i class="hgi hgi-stroke hgi-filter-reset" aria-hidden="true"></i>
+                    <span>Reset</span>
+                </a>
+            @endif
         </form>
         <span class="mac-badge mac-badge-indigo">
             <i class="hgi hgi-stroke hgi-globe-02" aria-hidden="true"></i>
@@ -158,16 +164,49 @@
     </section>
 
     @if($mode === 'live' && ($hasPrev || $hasNext))
-        <div class="mac-pagination">
-            <span>Halaman {{ $page }}</span>
-            <div style="display:flex; gap:6px;">
+        @php
+            $pageSize = 12;
+            $shownCount = count($results);
+            $fromItem = $shownCount > 0 ? (($page - 1) * $pageSize) + 1 : 0;
+            $toItem = $shownCount > 0 ? ($fromItem + $shownCount - 1) : 0;
+        @endphp
+        <nav class="hui-pagination-minimal" aria-label="Navigasi halaman RAWG" data-aos="fade-up" data-aos-duration="380">
+            <span class="hui-pagination-summary">
+                {{ number_format($fromItem, 0, ',', '.') }} sampai {{ number_format($toItem, 0, ',', '.') }} dari {{ number_format($totalCount, 0, ',', '.') }} game
+            </span>
+            <div class="hui-pagination-nav">
                 @if($hasPrev)
-                    <a href="{{ route('catalog.rawg', ['q' => $search, 'genre' => $genre, 'ordering' => $ordering, 'page' => $page - 1]) }}" class="mac-btn mac-btn-sm">Sebelumnya</a>
+                    <a href="{{ route('catalog.rawg', ['q' => $search, 'genre' => $genre, 'ordering' => $ordering, 'page' => $page - 1]) }}" class="hui-pagination-link">
+                        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Sebelumnya</span>
+                    </a>
+                @else
+                    <span class="hui-pagination-link is-disabled" aria-disabled="true">
+                        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Sebelumnya</span>
+                    </span>
                 @endif
+
                 @if($hasNext)
-                    <a href="{{ route('catalog.rawg', ['q' => $search, 'genre' => $genre, 'ordering' => $ordering, 'page' => $page + 1]) }}" class="mac-btn mac-btn-sm">Berikutnya</a>
+                    <a href="{{ route('catalog.rawg', ['q' => $search, 'genre' => $genre, 'ordering' => $ordering, 'page' => $page + 1]) }}" class="hui-pagination-link">
+                        <span>Berikutnya</span>
+                        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                @else
+                    <span class="hui-pagination-link is-disabled" aria-disabled="true">
+                        <span>Berikutnya</span>
+                        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
                 @endif
             </div>
-        </div>
+        </nav>
     @endif
 @endsection

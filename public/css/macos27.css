@@ -1280,6 +1280,66 @@ img {
     color: var(--mac-text-secondary);
 }
 
+.hui-pagination-minimal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 4px;
+    background: transparent;
+    border: none;
+}
+
+.hui-pagination-summary {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #71717A;
+    letter-spacing: -0.005em;
+}
+
+.hui-pagination-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.hui-pagination-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #18181B;
+    text-decoration: none;
+    transition: color 160ms ease, opacity 160ms ease, transform 160ms ease;
+}
+
+.hui-pagination-link svg {
+    flex-shrink: 0;
+    transition: transform 160ms ease;
+}
+
+.hui-pagination-link:hover:not(.is-disabled) {
+    color: var(--mac-blue);
+}
+
+.hui-pagination-link:hover:not(.is-disabled) svg:first-child {
+    transform: translateX(-2px);
+}
+
+.hui-pagination-link:hover:not(.is-disabled) svg:last-child {
+    transform: translateX(2px);
+}
+
+.hui-pagination-link.is-disabled {
+    color: #A1A1AA;
+    font-weight: 400;
+    cursor: default;
+    user-select: none;
+    pointer-events: none;
+}
+
 /* Auth Centered Window */
 .mac-auth-wrap {
     min-height: 100vh;
