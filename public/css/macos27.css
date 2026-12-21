@@ -765,7 +765,7 @@ a {
     padding: 0 34px 0 13px;
     font-size: 13px;
     font-weight: 500;
-    line-height: 1;
+    line-height: 1.4;
     background-color: var(--mac-surface);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%23515154' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
