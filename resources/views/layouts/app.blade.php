@@ -6,8 +6,8 @@
     <title>@yield('title', \App\Models\Setting::getValue('site_name', 'GameRack')) — Katalog Game & Wishlist</title>
     <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
     <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
-    <link rel="stylesheet" href="{{ asset('css/macos27.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/aos-motion.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/macos27.css') }}?v={{ filemtime(public_path('css/macos27.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/aos-motion.css') }}?v={{ filemtime(public_path('css/aos-motion.css')) }}">
 </head>
 <body>
 @php
@@ -452,6 +452,6 @@
     }
 })();
 </script>
-<script src="{{ asset('js/aos-motion.js') }}" defer></script>
+<script src="{{ asset('js/aos-motion.js') }}?v={{ filemtime(public_path('js/aos-motion.js')) }}" defer></script>
 </body>
 </html>
