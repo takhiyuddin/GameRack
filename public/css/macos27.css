@@ -914,6 +914,31 @@ a {
 .mac-metacritic-red { background: #C42B1C; color: #FFFFFF; }
 .mac-metacritic-neutral { background: var(--mac-fill-secondary); color: var(--mac-text-secondary); }
 
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.mac-media-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--mac-canvas-subtle);
+}
+
+.mac-media-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
 /* ==========================================================================
    Catalog Grid, Featured Banner & Game Cards
    ========================================================================== */
@@ -927,15 +952,12 @@ a {
     border-radius: var(--radius-window);
     box-shadow: var(--shadow-card);
     align-items: center;
+    overflow: hidden;
 }
 
-.mac-hero-cover {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+.mac-hero-frame {
     border-radius: 14px;
     border: 1px solid var(--mac-border);
-    background: var(--mac-canvas-subtle);
 }
 
 .mac-game-grid {
@@ -952,14 +974,10 @@ a {
     display: flex;
     flex-direction: column;
     box-shadow: var(--shadow-card);
+    min-width: 0;
 }
 
-.mac-game-thumb {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    display: block;
-    background: var(--mac-canvas-subtle);
+.mac-game-card .mac-media-frame {
     border-bottom: 1px solid var(--mac-separator);
 }
 

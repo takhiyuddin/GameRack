@@ -22,7 +22,9 @@
         {{-- Left Column: Cover, Description, Reviews --}}
         <div style="display:flex; flex-direction:column; gap:14px;">
             <div class="mac-card" style="overflow:hidden;">
-                <img src="{{ $game->cover_image ?: '/images/covers/default-cover.svg' }}" alt="{{ $game->title }}" style="width:100%; aspect-ratio:16/9; object-fit:cover; display:block;">
+                <div class="mac-media-frame">
+                    <img src="{{ $game->cover_image ?: '/images/covers/default-cover.svg' }}" alt="{{ $game->title }}" onerror="this.src='/images/covers/default-cover.svg'">
+                </div>
                 <div class="mac-card-padded">
                     <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:14px;">
                         <x-star-rating :rating="$game->rating" size="md" :decimals="2" />
@@ -231,7 +233,9 @@
             <div class="mac-game-grid">
                 @foreach($relatedGames as $rel)
                     <a href="{{ route('catalog.show', $rel->slug) }}" class="mac-game-card">
-                        <img src="{{ $rel->cover_image ?: '/images/covers/default-cover.svg' }}" alt="{{ $rel->title }}" class="mac-game-thumb">
+                        <div class="mac-media-frame">
+                            <img src="{{ $rel->cover_image ?: '/images/covers/default-cover.svg' }}" alt="{{ $rel->title }}" onerror="this.src='/images/covers/default-cover.svg'">
+                        </div>
                         <div class="mac-game-body">
                             <h4 class="mac-game-title">{{ $rel->title }}</h4>
                             <div class="mac-game-meta">

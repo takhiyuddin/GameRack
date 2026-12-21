@@ -78,8 +78,8 @@
                     </div>
 
                     <div style="display:grid; grid-template-columns: 180px minmax(0, 1fr); gap:16px; padding:14px 18px; align-items:start;">
-                        <a href="{{ route('catalog.show', $item->game->slug) }}">
-                            <img src="{{ $item->game->cover_image ?: '/images/covers/default-cover.svg' }}" alt="{{ $item->game->title }}" style="width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:10px; border:1px solid var(--mac-border);">
+                        <a href="{{ route('catalog.show', $item->game->slug) }}" class="mac-media-frame" style="border-radius:10px; border:1px solid var(--mac-border);">
+                            <img src="{{ $item->game->cover_image ?: '/images/covers/default-cover.svg' }}" alt="{{ $item->game->title }}" onerror="this.src='/images/covers/default-cover.svg'">
                         </a>
 
                         <form action="{{ route('wishlist.update', $item) }}" method="POST" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:10px; align-items:end;">

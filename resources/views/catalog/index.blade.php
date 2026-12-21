@@ -75,7 +75,9 @@
                     @endauth
                 </div>
             </div>
-            <img src="{{ $featuredGame->cover_image ?: '/images/covers/default-cover.svg' }}" alt="{{ $featuredGame->title }}" class="mac-hero-cover">
+            <div class="mac-media-frame mac-hero-frame">
+                <img src="{{ $featuredGame->cover_image ?: '/images/covers/default-cover.svg' }}" alt="{{ $featuredGame->title }}" onerror="this.src='/images/covers/default-cover.svg'">
+            </div>
         </section>
     @endif
 
@@ -141,8 +143,8 @@
         <section class="mac-game-grid">
             @foreach($games as $game)
                 <article class="mac-game-card">
-                    <a href="{{ route('catalog.show', $game->slug) }}">
-                        <img src="{{ $game->cover_image ?: '/images/covers/default-cover.svg' }}" alt="{{ $game->title }}" class="mac-game-thumb">
+                    <a href="{{ route('catalog.show', $game->slug) }}" class="mac-media-frame">
+                        <img src="{{ $game->cover_image ?: '/images/covers/default-cover.svg' }}" alt="{{ $game->title }}" onerror="this.src='/images/covers/default-cover.svg'">
                     </a>
                     <div class="mac-game-body">
                         <div class="mac-game-meta">

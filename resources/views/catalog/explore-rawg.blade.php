@@ -86,7 +86,9 @@
                 $metaTone = $meta === null ? 'neutral' : ($meta >= 80 ? 'green' : ($meta >= 60 ? 'orange' : 'red'));
             @endphp
             <article class="mac-game-card">
-                <img src="{{ $item['background_image'] ?? '/images/covers/default-cover.svg' }}" alt="{{ $item['name'] ?? 'Game' }}" class="mac-game-thumb" onerror="this.src='/images/covers/default-cover.svg'">
+                <div class="mac-media-frame">
+                    <img src="{{ $item['background_image'] ?? '/images/covers/default-cover.svg' }}" alt="{{ $item['name'] ?? 'Game' }}" onerror="this.src='/images/covers/default-cover.svg'">
+                </div>
                 <div class="mac-game-body">
                     <div class="mac-game-meta">
                         <span>Rilis: {{ $item['released'] ?? 'TBA' }}</span>
