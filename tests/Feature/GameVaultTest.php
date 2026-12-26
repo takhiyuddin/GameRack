@@ -25,10 +25,46 @@ class GameVaultTest extends TestCase
     public function test_public_pages_render_successfully(): void
     {
         $this->get('/')->assertOk()->assertSee('GameRack')->assertSee('Elden Ring');
+        $this->get('/katalog')->assertOk()->assertSee('Katalog Game')->assertSee('Elden Ring');
         $this->get('/games/elden-ring')->assertOk()->assertSee('FromSoftware');
         $this->get('/explore-rawg')->assertOk()->assertSee('Eksplorasi RAWG');
+        $this->get('/tentang-kami')
+            ->assertOk()
+            ->assertSee('Tentang Kami')
+            ->assertSee('25.12.3506')
+            ->assertSee('Syifa Eka Pratiwi')
+            ->assertSee('https://backloggd.com');
         $this->get('/login')->assertOk();
         $this->get('/register')->assertOk();
+    }
+
+    public function test_authenticated_user_can_view_and_update_profile(): void
+    {
+        $this->get('/profile')->assertRedirect('/login');
+
+        $user = User::query()->where('email', 'user@gamevault.test')->firstOrFail();
+
+        $this->actingAs($user)
+            ->get('/profile')
+            ->assertOk()
+            ->assertSee('Profil Saya')
+            ->assertSee($user->name);
+
+        $this->actingAs($user)
+            ->put('/profile', [
+                'name' => 'Raka Pratama Updated',
+                'email' => $user->email,
+                'bio' => 'Penggemar RPG dan Soulslike.',
+                'avatar_color' => '#5856D6',
+            ])
+            ->assertRedirect('/profile');
+
+        $this->assertDatabaseHas('users', [
+            'id' => $user->id,
+            'name' => 'Raka Pratama Updated',
+            'bio' => 'Penggemar RPG dan Soulslike.',
+            'avatar_color' => '#5856D6',
+        ]);
     }
 
     public function test_regular_user_cannot_access_admin_panel(): void

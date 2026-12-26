@@ -21,10 +21,18 @@
     $isAdminSettingsActive = request()->routeIs('admin.moderation.*', 'admin.users.*', 'admin.settings.*');
 
     $pageIcon = 'hgi-home-01';
-    if (request()->routeIs('catalog.rawg')) {
+    if (request()->routeIs('home')) {
+        $pageIcon = 'hgi-home-01';
+    } elseif (request()->routeIs('catalog.index', 'catalog.show')) {
+        $pageIcon = 'hgi-grid-view';
+    } elseif (request()->routeIs('catalog.rawg')) {
         $pageIcon = 'hgi-globe-02';
     } elseif (request()->routeIs('wishlist.*')) {
         $pageIcon = 'hgi-bookmark-02';
+    } elseif (request()->routeIs('profile.*')) {
+        $pageIcon = 'hgi-user-circle';
+    } elseif (request()->routeIs('about')) {
+        $pageIcon = 'hgi-information-circle';
     } elseif (request()->routeIs('admin.dashboard')) {
         $pageIcon = 'hgi-dashboard-square-01';
     } elseif (request()->routeIs('admin.games.*')) {
@@ -47,17 +55,25 @@
 
     {{-- HeroUI Pro Sidebar --}}
     <aside class="hui-sidebar" id="hui-sidebar" aria-label="Navigasi Utama">
-        <a href="{{ route('catalog.index') }}" class="hui-brand">
+        <a href="{{ route('home') }}" class="hui-brand">
             <img src="{{ asset('images/logo.jpg') }}" alt="Logo {{ $siteName }}" class="hui-brand-logo">
             <span class="hui-brand-title">{{ $siteName }}</span>
         </a>
 
         <nav class="hui-nav">
-            {{-- Top-level Primary Item --}}
+            {{-- Top-level Primary Items: Beranda & Katalog Game --}}
+            <a href="{{ route('home') }}"
+               class="hui-nav-item {{ request()->routeIs('home') ? 'active' : '' }}">
+                <span class="hui-nav-left">
+                    <i class="hgi hgi-stroke hgi-home-01" aria-hidden="true"></i>
+                    <span>Beranda</span>
+                </span>
+            </a>
+
             <a href="{{ route('catalog.index') }}"
                class="hui-nav-item {{ request()->routeIs('catalog.index', 'catalog.show') && !request()->has('sort') ? 'active' : '' }}">
                 <span class="hui-nav-left">
-                    <i class="hgi hgi-stroke hgi-home-01" aria-hidden="true"></i>
+                    <i class="hgi hgi-stroke hgi-grid-view" aria-hidden="true"></i>
                     <span>Katalog Game</span>
                 </span>
             </a>
@@ -152,6 +168,24 @@
                 @auth
                     <span class="hui-pill-count">{{ $wishlistCount }}</span>
                 @endauth
+            </a>
+
+            @auth
+                {{-- Profil Item --}}
+                <a href="{{ route('profile.edit') }}" class="hui-nav-item {{ request()->routeIs('profile.*') ? 'active' : '' }}">
+                    <span class="hui-nav-left">
+                        <i class="hgi hgi-stroke hgi-user-circle" aria-hidden="true"></i>
+                        <span>Profil Saya</span>
+                    </span>
+                </a>
+            @endauth
+
+            {{-- Tentang Kami Item --}}
+            <a href="{{ route('about') }}" class="hui-nav-item {{ request()->routeIs('about') ? 'active' : '' }}">
+                <span class="hui-nav-left">
+                    <i class="hgi hgi-stroke hgi-information-circle" aria-hidden="true"></i>
+                    <span>Tentang Kami</span>
+                </span>
             </a>
 
             @if($isAdmin)
@@ -318,7 +352,7 @@
             <div class="hui-footer-inner">
                 <div class="hui-footer-top">
                     <div class="hui-footer-brand">
-                        <a href="{{ route('catalog.index') }}" class="hui-footer-logo-link">
+                        <a href="{{ route('home') }}" class="hui-footer-logo-link">
                             <img src="{{ asset('images/logo.jpg') }}" alt="Logo {{ $siteName }}" class="hui-footer-logo">
                             <span class="hui-footer-name">{{ $siteName }}</span>
                         </a>
@@ -331,10 +365,12 @@
                         <div class="hui-footer-col">
                             <h3 class="hui-footer-heading">Navigasi</h3>
                             <ul class="hui-footer-links">
+                                <li><a href="{{ route('home') }}">Beranda</a></li>
                                 <li><a href="{{ route('catalog.index') }}">Katalog Game</a></li>
                                 <li><a href="{{ route('catalog.rawg') }}">Eksplorasi RAWG API</a></li>
                                 @auth
                                     <li><a href="{{ route('wishlist.index') }}">Wishlist Saya</a></li>
+                                    <li><a href="{{ route('profile.edit') }}">Profil Saya</a></li>
                                 @else
                                     <li><a href="{{ route('login') }}">Masuk</a></li>
                                     <li><a href="{{ route('register') }}">Daftar Akun</a></li>
@@ -355,6 +391,7 @@
                         <div class="hui-footer-col">
                             <h3 class="hui-footer-heading">Tentang</h3>
                             <ul class="hui-footer-links hui-footer-meta">
+                                <li><a href="{{ route('about') }}">Tentang Kami (Tim S1SI02)</a></li>
                                 <li>Final Project Pemrograman Web Lanjut</li>
                                 <li>Laravel 13 &amp; MySQL</li>
                                 @if($isAdmin)

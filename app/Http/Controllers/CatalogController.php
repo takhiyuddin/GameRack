@@ -12,6 +12,82 @@ use Illuminate\View\View;
 
 class CatalogController extends Controller
 {
+    public function home(Request $request, RawgApiService $rawg, TranslationService $translator): View
+    {
+        $isGuest = ! $request->user();
+        $isGuest2026View = false;
+
+        if ($isGuest) {
+            if (Game::query()->where('is_published', true)->whereYear('release_date', 2026)->count() < 6 && $rawg->hasApiKey()) {
+                $rawg->syncPopularGamesForYear(2026, 12);
+            }
+            $isGuest2026View = Game::query()->where('is_published', true)->whereYear('release_date', 2026)->exists();
+        }
+
+        $featuredGame = Game::query()
+            ->where('is_published', true)
+            ->when($isGuest2026View, fn ($q) => $q->whereYear('release_date', 2026))
+            ->with(['genres', 'platforms'])
+            ->orderByDesc('is_featured')
+            ->orderByDesc('metacritic')
+            ->orderByDesc('rating')
+            ->first();
+
+        if ($featuredGame && $featuredGame->source === 'rawg' && empty($featuredGame->summary_id)) {
+            $rawg->enrichGameIfNeeded($featuredGame);
+            $featuredGame->refresh();
+            $translator->translateGameIfNeeded($featuredGame);
+            $featuredGame->refresh();
+        }
+
+        $popularGames = Game::query()
+            ->where('is_published', true)
+            ->when($isGuest2026View, fn ($q) => $q->whereYear('release_date', 2026))
+            ->with(['genres', 'platforms'])
+            ->withCount(['wishlists', 'reviews'])
+            ->orderByDesc('is_featured')
+            ->orderByDesc('metacritic')
+            ->orderByDesc('rating')
+            ->limit(8)
+            ->get();
+
+        $latestGames = Game::query()
+            ->where('is_published', true)
+            ->with(['genres', 'platforms'])
+            ->withCount(['wishlists', 'reviews'])
+            ->orderByDesc('release_date')
+            ->orderByDesc('created_at')
+            ->limit(4)
+            ->get();
+
+        $genres = Genre::query()
+            ->withCount('games')
+            ->orderByDesc('games_count')
+            ->limit(10)
+            ->get();
+
+        $stats = [
+            'games' => Game::query()->where('is_published', true)->count(),
+            'genres' => Genre::query()->count(),
+            'platforms' => Platform::query()->count(),
+            'wishlists' => \App\Models\Wishlist::query()->count(),
+        ];
+
+        $userWishlistIds = $request->user()
+            ? $request->user()->wishlists()->pluck('game_id')->all()
+            : [];
+
+        return view('home', compact(
+            'featuredGame',
+            'popularGames',
+            'latestGames',
+            'genres',
+            'stats',
+            'userWishlistIds',
+            'isGuest2026View',
+        ));
+    }
+
     public function index(Request $request, RawgApiService $rawg, TranslationService $translator): View
     {
         $search = trim((string) $request->query('q', ''));

@@ -29,68 +29,6 @@
 @endsection
 
 @section('content')
-    @if($featuredGame)
-        <section class="mac-hero" data-aos="fade-up" data-aos-duration="480">
-            <div>
-                <div class="mac-eyebrow" style="margin-bottom:6px;">{{ $isGuest2026View ? 'Populer 2026' : 'Pilihan Utama' }}</div>
-                <h2 style="font-size:26px; font-weight:700; letter-spacing:-0.03em; margin:0 0 8px 0;">
-                    {{ $featuredGame->title }}
-                </h2>
-                <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px; flex-wrap:wrap;">
-                    <x-star-rating :rating="$featuredGame->rating" size="md" :decimals="2" />
-                    @if($featuredGame->metacritic)
-                        <span class="mac-meta-inline">
-                            <span>Metacritic</span>
-                            <span class="mac-metacritic mac-metacritic-{{ $featuredGame->metacriticTone() }}">{{ $featuredGame->metacritic }}</span>
-                        </span>
-                    @endif
-                </div>
-                <p style="color:var(--mac-text-secondary); margin:0 0 14px 0; font-size:14px;">
-                    {{ $featuredGame->localizedSummary('id') }}
-                </p>
-                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;">
-                    @foreach($featuredGame->genres as $g)
-                        <span class="mac-badge">{{ $g->name }}</span>
-                    @endforeach
-                    @foreach($featuredGame->platforms->take(3) as $p)
-                        <span class="mac-badge">{{ $p->name }}</span>
-                    @endforeach
-                </div>
-                <div class="mac-hero-actions">
-                    <a href="{{ route('catalog.show', $featuredGame->slug) }}" class="mac-btn mac-btn-primary">
-                        <i class="hgi hgi-stroke hgi-view" aria-hidden="true"></i>
-                        <span>Lihat Detail Game</span>
-                    </a>
-                    @auth
-                        @if(in_array($featuredGame->id, $userWishlistIds, true))
-                            <a href="{{ route('wishlist.index') }}" class="mac-btn mac-btn-success">
-                                <i class="hgi hgi-stroke hgi-bookmark-check-02" aria-hidden="true"></i>
-                                <span>Sudah di Wishlist</span>
-                            </a>
-                        @else
-                            <form action="{{ route('wishlist.store') }}" method="POST">
-                                @csrf
-                                <input type="hidden" name="game_id" value="{{ $featuredGame->id }}">
-                                <button type="submit" class="mac-btn">
-                                    <i class="hgi hgi-stroke hgi-bookmark-add-02" aria-hidden="true"></i>
-                                    <span>Tambah ke Wishlist</span>
-                                </button>
-                            </form>
-                        @endif
-                    @else
-                        <a href="{{ route('login') }}" class="mac-btn">
-                            <i class="hgi hgi-stroke hgi-login-01" aria-hidden="true"></i>
-                            <span>Masuk untuk Wishlist</span>
-                        </a>
-                    @endauth
-                </div>
-            </div>
-            <div class="mac-media-frame mac-hero-frame">
-                <img src="{{ $featuredGame->cover_image ?: '/images/covers/default-cover.svg' }}" alt="{{ $featuredGame->title }}" onerror="this.src='/images/covers/default-cover.svg'">
-            </div>
-        </section>
-    @endif
-
     {{-- Filter & Segmented Sort Bar --}}
     <section class="mac-filter-bar" data-aos="fade-up" data-aos-duration="420" data-aos-delay="50">
         <form action="{{ route('catalog.index') }}" method="GET" class="mac-filter-form">

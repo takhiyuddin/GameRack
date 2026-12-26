@@ -9,14 +9,18 @@ use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman Publik & Katalog Game
-Route::get('/', [CatalogController::class, 'index'])->name('catalog.index');
+// Halaman Publik: Beranda, Katalog Game, Detail Game, Eksplorasi RAWG & Tentang Kami
+Route::get('/', [CatalogController::class, 'home'])->name('home');
+Route::get('/katalog', [CatalogController::class, 'index'])->name('catalog.index');
 Route::get('/games/{game:slug}', [CatalogController::class, 'show'])->name('catalog.show');
 Route::get('/explore-rawg', [CatalogController::class, 'exploreRawg'])->name('catalog.rawg');
+Route::get('/tentang-kami', [PageController::class, 'about'])->name('about');
 
 // Autentikasi
 Route::middleware('guest')->group(function () {
@@ -30,13 +34,17 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-// Fitur Pengguna Terautentikasi (Wishlist & Ulasan CRUD)
+// Fitur Pengguna Terautentikasi (Wishlist, Profil & Ulasan CRUD)
 Route::middleware('auth')->group(function () {
     Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
     Route::post('/wishlist', [WishlistController::class, 'store'])->name('wishlist.store');
     Route::post('/wishlist/rawg', [WishlistController::class, 'storeFromRawg'])->name('wishlist.store-rawg');
     Route::put('/wishlist/{wishlist}', [WishlistController::class, 'update'])->name('wishlist.update');
     Route::delete('/wishlist/{wishlist}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 
     Route::post('/games/{game:slug}/reviews', [ReviewController::class, 'store'])->name('reviews.store');
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');

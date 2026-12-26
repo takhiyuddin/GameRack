@@ -1,33 +1,54 @@
 # GameRack — Katalog Game & Wishlist (RAWG API)
 
-Final Project Mata Kuliah **Pemrograman Web Lanjut** (Dosen: Irma Rofni Wulandari, S.Pd., M.Eng.) yang dibangun menggunakan **Laravel 13 (PHP 8.4)**, **MySQL / MariaDB**, integrasi pihak ketiga **RAWG Video Games Database API**, serta desain antarmuka **Light Mode** yang memadukan **macOS 27 UI Kit**, **HeroUI Pro Sidebar**, dan **Hugeicons Stroke Rounded**.
+Final Project Mata Kuliah **Pemrograman Web Lanjut** (Kelas **S1SI02**, Dosen: Irma Rofni Wulandari, S.Pd., M.Eng.) yang dibangun menggunakan **Laravel 13 (PHP 8.4)**, **MySQL / MariaDB**, integrasi pihak ketiga **RAWG Video Games Database API**, serta desain antarmuka **Light Mode** yang memadukan **macOS 27 UI Kit**, **HeroUI Pro Sidebar**, dan **Hugeicons Stroke Rounded**.
 
 - **Live Deployment (Railway):** `gameracks.up.railway.app`
+
+---
+
+## Tim Pengembang (Kelas S1SI02)
+
+| Nama | NIM | Kelas | Pembagian Tugas |
+| :--- | :--- | :--- | :--- |
+| Taqiyuddin 'Afif | 25.12.3506 | S1SI02 | Registrasi, Login, dan Database |
+| Wiranata | 25.12.3508 | S1SI02 | Katalog dan Detail Game |
+| Arif Priambudi | 25.12.3527 | S1SI02 | Beranda dan RAWG API |
+| Nanda Gustika | 25.12.3497 | S1SI02 | Wishlist dan Profil |
+| Syifa Eka Pratiwi | 25.12.3535 | S1SI02 | Tentang Kami dan Desain Tampilan |
+
+## Referensi Proyek
+
+- **RAWG Video Games Database:** [https://rawg.io](https://rawg.io)
+- **Backloggd:** [https://backloggd.com](https://backloggd.com)
+- **Steam Store:** [https://store.steampowered.com](https://store.steampowered.com)
 
 ---
 
 ## Fitur Utama
 
 ### Sisi Publik & Pengguna (Frontend + CRUD)
-1. **Katalog Game (`/`)**:
-   - Tampilan **Game Populer 2026** otomatis dari RAWG API bagi pengunjung tamu, dilengkapi Hero Banner unggulan.
-   - Pencarian cepat (ikon pencarian expandable di mobile), filter berdasarkan **Genre** dan **Platform**, serta pengurutan (**Unggulan**, **Metacritic**, **Rating**, **Terbaru**, **Populer**).
-2. **Detail Game (`/games/{slug}`)**:
+1. **Beranda (`/`)**:
+   - Hero Banner sorotan game utama, ringkasan statistik katalog, eksplorasi cepat berdasarkan genre, daftar game pilihan/populer, rilis terbaru, serta tautan langsung ke RAWG API.
+2. **Katalog Game (`/katalog`)**:
+   - Pencarian cepat (ikon pencarian expandable di mobile), filter berdasarkan **Genre** dan **Platform**, serta pengurutan (**Unggulan**, **Metacritic**, **Rating**, **Terbaru**, **Populer**) dengan paginasi.
+3. **Detail Game (`/games/{slug}`)**:
    - Informasi lengkap (developer, publisher, tanggal rilis, skor Metacritic, rating bintang fraksional, estimasi playtime, platform, dan genre).
    - **Auto-Translate Default Bahasa Indonesia** dengan cache database (`summary_id` & `description_id`) dan tombol toggle **`Indonesia | English`** untuk game yang berasal dari RAWG API.
    - Pengelolaan status Wishlist dan **CRUD Ulasan Pengguna**.
-3. **Wishlist Saya (`/wishlist`)**: Pengelolaan daftar game incaran dengan status (*Ingin Dimainkan*, *Sedang Dimainkan*, *Tamat*, *Ditunda*), prioritas (*Tinggi/Sedang/Rendah*), target harga, dan catatan pribadi (**Create, Read, Update, Delete**).
-4. **Eksplorasi RAWG API (`/explore-rawg`)**: Pencarian langsung ke endpoint RAWG API (`/api/games`), dilengkapi tombol simpan ke Wishlist atau **Impor ke Katalog Lokal** satu klik untuk Administrator.
-5. **Autentikasi (`/login`, `/register`)**: Sistem login dan registrasi berbasis session Laravel dengan pemisahan peran (`admin` dan `user`).
+4. **Wishlist Saya (`/wishlist`)**: Pengelolaan daftar game incaran dengan status (*Ingin Dimainkan*, *Sedang Dimainkan*, *Tamat*, *Ditunda*), prioritas (*Tinggi/Sedang/Rendah*), target harga, dan catatan pribadi (**Create, Read, Update, Delete**).
+5. **Profil Saya (`/profile`)**: Pengelolaan informasi akun (nama, email, bio, warna avatar), perubahan kata sandi, serta ringkasan statistik wishlist dan ulasan pribadi.
+6. **Eksplorasi RAWG API (`/explore-rawg`)**: Pencarian langsung ke endpoint RAWG API (`/api/games`), dilengkapi tombol simpan ke Wishlist atau **Impor ke Katalog Lokal** satu klik untuk Administrator.
+7. **Autentikasi (`/login`, `/register`)**: Sistem login dan registrasi berbasis session Laravel dengan pemisahan peran (`admin` dan `user`).
+8. **Tentang Kami (`/tentang-kami`)**: Informasi proyek, daftar anggota kelompok S1SI02 beserta pembagian tugas, daftar halaman aplikasi, dan referensi pengembangan.
 
 ### Sisi Backend / Administrator (Prioritas Penilaian)
-6. **Dashboard Admin (`/admin`)**: Statistik real-time katalog, wishlist, genre, platform, pengguna, game terpopuler, dan log sinkronisasi RAWG API.
-7. **Kelola Katalog Game (`/admin/games`)**: CRUD lengkap (Tambah, Edit, Hapus, Publikasi, Unggulan) + Impor cepat berdasarkan RAWG ID.
-8. **Kelola Genre (`/admin/genres`)**: CRUD kategori genre dan warna aksen.
-9. **Kelola Platform (`/admin/platforms`)**: CRUD platform dan produsen perangkat.
-10. **Moderasi Wishlist & Ulasan (`/admin/moderation`)**: Pemantauan wishlist seluruh anggota serta tampilkan/sembunyikan/hapus ulasan.
-11. **Kelola Pengguna (`/admin/users`)**: CRUD akun pengguna dan pengaturan peran Administrator/Anggota.
-12. **Pengaturan & RAWG API (`/admin/settings`)**: Konfigurasi nama situs (`GameRack`) dan RAWG API Key secara dinamis + tombol **Uji Koneksi RAWG API**.
+9. **Dashboard Admin (`/admin`)**: Statistik real-time katalog, wishlist, genre, platform, pengguna, game terpopuler, dan log sinkronisasi RAWG API.
+10. **Kelola Katalog Game (`/admin/games`)**: CRUD lengkap (Tambah, Edit, Hapus, Publikasi, Unggulan) + Impor cepat berdasarkan RAWG ID.
+11. **Kelola Genre (`/admin/genres`)**: CRUD kategori genre dan warna aksen.
+12. **Kelola Platform (`/admin/platforms`)**: CRUD platform dan produsen perangkat.
+13. **Moderasi Wishlist & Ulasan (`/admin/moderation`)**: Pemantauan wishlist seluruh anggota serta tampilkan/sembunyikan/hapus ulasan.
+14. **Kelola Pengguna (`/admin/users`)**: CRUD akun pengguna dan pengaturan peran Administrator/Anggota.
+15. **Pengaturan & RAWG API (`/admin/settings`)**: Konfigurasi nama situs (`GameRack`) dan RAWG API Key secara dinamis + tombol **Uji Koneksi RAWG API**.
 
 ---
 
