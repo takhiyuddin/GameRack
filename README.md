@@ -1,12 +1,12 @@
 # GameRack — Katalog Game & Wishlist (RAWG API)
 
-Final Project Mata Kuliah **Pemrograman Web Lanjut** (Kelas **S1SI02**, Dosen: Irma Rofni Wulandari, S.Pd., M.Eng.) yang dibangun menggunakan **Laravel 13 (PHP 8.4)**, **MySQL / MariaDB**, integrasi pihak ketiga **RAWG Video Games Database API**, serta desain antarmuka **Light Mode** yang memadukan **macOS 27 UI Kit**, **HeroUI Pro Sidebar**, dan **Hugeicons Stroke Rounded**.
+Final Project Mata Kuliah **Pemrograman Web Lanjut** (**Kolonjono**, Dosen: Irma Rofni Wulandari, S.Pd., M.Eng.) yang dibangun menggunakan **Laravel 13 (PHP 8.4)**, **MySQL / MariaDB**, integrasi pihak ketiga **RAWG Video Games Database API**, serta desain antarmuka **Light Mode** yang memadukan **macOS 27 UI Kit**, **HeroUI Pro Sidebar**, dan **Hugeicons Stroke Rounded**.
 
 - **Live Deployment (Railway):** `gameracks.up.railway.app`
 
 ---
 
-## Tim Pengembang (Kelas S1SI02)
+## Tim Pengembang (Kolonjono)
 
 | Nama | NIM | Kelas | Pembagian Tugas |
 | :--- | :--- | :--- | :--- |
@@ -39,7 +39,7 @@ Final Project Mata Kuliah **Pemrograman Web Lanjut** (Kelas **S1SI02**, Dosen: I
 5. **Profil Saya (`/profile`)**: Pengelolaan informasi akun (nama, email, bio, warna avatar), perubahan kata sandi, serta ringkasan statistik wishlist dan ulasan pribadi.
 6. **Eksplorasi RAWG API (`/explore-rawg`)**: Pencarian langsung ke endpoint RAWG API (`/api/games`), dilengkapi tombol simpan ke Wishlist atau **Impor ke Katalog Lokal** satu klik untuk Administrator.
 7. **Autentikasi (`/login`, `/register`)**: Sistem login dan registrasi berbasis session Laravel dengan pemisahan peran (`admin` dan `user`).
-8. **Tentang Kami (`/tentang-kami`)**: Informasi proyek, daftar anggota kelompok S1SI02 beserta pembagian tugas, daftar halaman aplikasi, dan referensi pengembangan.
+8. **Tentang Kami (`/tentang-kami`)**: Informasi proyek, daftar anggota Kolonjono beserta pembagian tugas, daftar halaman aplikasi, dan referensi pengembangan.
 
 ### Sisi Backend / Administrator (Prioritas Penilaian)
 9. **Dashboard Admin (`/admin`)**: Statistik real-time katalog, wishlist, genre, platform, pengguna, game terpopuler, dan log sinkronisasi RAWG API.

@@ -391,7 +391,7 @@
                         <div class="hui-footer-col">
                             <h3 class="hui-footer-heading">Tentang</h3>
                             <ul class="hui-footer-links hui-footer-meta">
-                                <li><a href="{{ route('about') }}">Tentang Kami (Tim S1SI02)</a></li>
+                                <li><a href="{{ route('about') }}">Tentang Kami (Kolonjono)</a></li>
                                 <li>Final Project Pemrograman Web Lanjut</li>
                                 <li>Laravel 13 &amp; MySQL</li>
                                 @if($isAdmin)

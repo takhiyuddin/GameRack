@@ -18,7 +18,7 @@
     {{-- Kartu Ringkasan Profil --}}
     <section class="mac-card mac-card-padded" style="display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;" data-aos="fade-up" data-aos-duration="420">
         <div style="display:flex; align-items:center; gap:16px; min-width:0;">
-            <div class="mac-avatar" style="width:60px; height:60px; font-size:20px; background:{{ $user->avatar_color ?: '#007AFF' }};">
+            <div class="mac-avatar" @style(['width: 60px', 'height: 60px', 'font-size: 20px', 'background-color: ' . ($user->avatar_color ?: '#007AFF')])>
                 {{ $user->initials() }}
             </div>
             <div style="min-width:0;">
@@ -110,7 +110,7 @@
                         @foreach($avatarColors as $hex => $label)
                             <label class="mac-check-pill">
                                 <input type="radio" name="avatar_color" value="{{ $hex }}" {{ old('avatar_color', $user->avatar_color ?: '#007AFF') === $hex ? 'checked' : '' }}>
-                                <span style="width:12px; height:12px; border-radius:50%; background:{{ $hex }}; display:inline-block;"></span>
+                                <span @style(['width: 12px', 'height: 12px', 'border-radius: 50%', 'display: inline-block', 'background-color: ' . $hex])></span>
                                 <span>{{ $label }}</span>
                             </label>
                         @endforeach

@@ -20,7 +20,7 @@
         <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:12px;">
             <img src="{{ asset('images/logo.jpg') }}" alt="Logo GameRack" style="width:48px; height:48px; border-radius:12px; object-fit:cover; border:1px solid var(--mac-border);">
             <div>
-                <div class="mac-eyebrow">Final Project &middot; Pemrograman Web Lanjut &middot; Kelas S1SI02</div>
+                <div class="mac-eyebrow">Final Project &middot; Pemrograman Web Lanjut &middot; Kolonjono</div>
                 <h2 style="font-size:22px; font-weight:700; letter-spacing:-0.025em; margin:2px 0 0 0;">Katalog Game dan Wishlist (GameRack)</h2>
             </div>
         </div>
@@ -36,10 +36,10 @@
         </div>
     </section>
 
-    {{-- Tim Pengembang (Kelas S1SI02) --}}
+    {{-- Tim Pengembang (Kolonjono) --}}
     <section class="mac-group-box" data-aos="fade-up" data-aos-duration="440" data-aos-delay="40">
         <div class="mac-group-header">
-            <h3 class="mac-group-title">Tim Pengembang (Kelas S1SI02)</h3>
+            <h3 class="mac-group-title">Tim Pengembang (Kolonjono)</h3>
             <span class="mac-badge mac-badge-blue">{{ count($team) }} Anggota</span>
         </div>
         <div class="mac-table-wrap">
@@ -57,7 +57,7 @@
                         <tr>
                             <td>
                                 <div style="display:flex; align-items:center; gap:10px;">
-                                    <span class="mac-avatar" style="background:{{ $member['color'] }};">{{ $member['initials'] }}</span>
+                                    <span class="mac-avatar" @style(['background-color: ' . $member['color']])>{{ $member['initials'] }}</span>
                                     <span style="font-weight:600; color:var(--mac-text-primary);">{{ $member['name'] }}</span>
                                 </div>
                             </td>
@@ -115,7 +115,7 @@
                         </tr>
                         <tr>
                             <td style="font-weight:600;"><a href="{{ route('about') }}">Tentang Kami</a></td>
-                            <td style="color:var(--mac-text-secondary);">Informasi proyek, anggota kelompok S1SI02, dan referensi pengembangan.</td>
+                            <td style="color:var(--mac-text-secondary);">Informasi proyek, anggota Kolonjono, dan referensi pengembangan.</td>
                         </tr>
                     </tbody>
                 </table>
